@@ -1,0 +1,43 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "credit_name", "section", "title", "taxpayer_category", "column_break_1", "tax_year", "effective_from",
+  "effective_to", "section_break_1", "rate_percent", "cap_percent_of_taxable_income", "fixed_cap_amount",
+  "conditions"
+ ],
+ "fields": [
+  {"fieldname": "credit_name", "fieldtype": "Data", "label": "Credit Name", "reqd": 1, "in_list_view": 1, "description": "e.g. Charitable Donations (61), Investment in Health Insurance (62A), Point of Sale Investment"},
+  {"fieldname": "section", "fieldtype": "Link", "label": "Section", "options": "Income Tax Section", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "title", "fieldtype": "Data", "label": "Title", "read_only": 1},
+  {"fieldname": "taxpayer_category", "fieldtype": "Select", "label": "Taxpayer Category", "options": "Individual\nAssociation of Persons (AOP)\nCompany\nAll", "default": "All", "in_list_view": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "tax_year", "fieldtype": "Link", "label": "Tax Year", "options": "Tax Year", "in_list_view": 1},
+  {"fieldname": "effective_from", "fieldtype": "Date", "label": "Effective From", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "effective_to", "fieldtype": "Date", "label": "Effective To"},
+  {"fieldname": "section_break_1", "fieldtype": "Section Break", "label": "Computation"},
+  {"fieldname": "rate_percent", "fieldtype": "Percent", "label": "Credit Rate %"},
+  {"fieldname": "cap_percent_of_taxable_income", "fieldtype": "Percent", "label": "Cap: % of Taxable Income"},
+  {"fieldname": "fixed_cap_amount", "fieldtype": "Currency", "label": "Fixed Cap Amount"},
+  {"fieldname": "conditions", "fieldtype": "Text Editor", "label": "Conditions"}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Rates And Withholding",
+ "name": "Tax Credit Rule",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Consultant", "read": 1, "report": 1, "export": 1, "print": 1, "email": 1}
+ ],
+ "sort_field": "effective_from",
+ "sort_order": "DESC",
+ "title_field": "title",
+ "track_changes": 1
+}

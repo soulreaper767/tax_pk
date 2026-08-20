@@ -1,0 +1,34 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["case_title", "citation", "forum", "column_break_1", "decision_date", "section", "summary", "attach"],
+ "fields": [
+  {"fieldname": "case_title", "fieldtype": "Data", "label": "Case Title", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "citation", "fieldtype": "Data", "label": "Citation", "in_list_view": 1, "description": "e.g. 2021 PTD 123"},
+  {"fieldname": "forum", "fieldtype": "Select", "label": "Forum", "options": "Commissioner (Appeals)\nAppellate Tribunal Inland Revenue\nHigh Court\nSupreme Court", "in_list_view": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "decision_date", "fieldtype": "Date", "label": "Decision Date", "in_list_view": 1},
+  {"fieldname": "section", "fieldtype": "Link", "label": "Section", "options": "Income Tax Section"},
+  {"fieldname": "summary", "fieldtype": "Text Editor", "label": "Summary / Ratio"},
+  {"fieldname": "attach", "fieldtype": "Attach", "label": "Attach Judgment"}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Law Library",
+ "name": "Case Law Reference",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Consultant", "read": 1, "write": 1, "create": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1}
+ ],
+ "sort_field": "decision_date",
+ "sort_order": "DESC",
+ "title_field": "case_title",
+ "track_changes": 1
+}

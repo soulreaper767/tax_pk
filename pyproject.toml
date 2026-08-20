@@ -1,0 +1,20 @@
+[project]
+name = "tax_pk"
+authors = [
+    { name = "Tax PK", email = "jwabdms@gmail.com" }
+]
+description = "Pakistan Income Tax practice-management app for Frappe: client profiling, a date-versioned law/rate engine, and tax workings/returns."
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = []
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.dev-dependencies]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"

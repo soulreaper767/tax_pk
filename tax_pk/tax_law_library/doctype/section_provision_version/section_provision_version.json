@@ -1,0 +1,45 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section", "title", "tax_year", "column_break_1", "effective_from", "effective_to", "status",
+  "section_break_1", "amending_instrument_type", "amending_instrument", "column_break_2", "superseded_by",
+  "section_break_2", "provision_text", "summary"
+ ],
+ "fields": [
+  {"fieldname": "section", "fieldtype": "Link", "label": "Section", "options": "Income Tax Section", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "title", "fieldtype": "Data", "label": "Title", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "tax_year", "fieldtype": "Link", "label": "Tax Year", "options": "Tax Year", "in_list_view": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "effective_from", "fieldtype": "Date", "label": "Effective From", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "effective_to", "fieldtype": "Date", "label": "Effective To", "description": "Leave blank if still in force."},
+  {"fieldname": "status", "fieldtype": "Select", "label": "Status", "options": "Active\nSuperseded\nRepealed", "default": "Active", "in_list_view": 1},
+  {"fieldname": "section_break_1", "fieldtype": "Section Break", "label": "Amending Instrument"},
+  {"fieldname": "amending_instrument_type", "fieldtype": "Select", "label": "Amending Instrument Type", "options": "Original Ordinance (2001)\nFinance Act\nPresidential Ordinance\nSRO\nCircular", "reqd": 1},
+  {"fieldname": "amending_instrument", "fieldtype": "Data", "label": "Amending Instrument Reference", "description": "e.g. \"2025\" if type is Finance Act (matches Finance Act.year), or the SRO/Circular number, or free text for the original Ordinance."},
+  {"fieldname": "column_break_2", "fieldtype": "Column Break"},
+  {"fieldname": "superseded_by", "fieldtype": "Link", "label": "Superseded By", "options": "Section Provision Version", "read_only": 1},
+  {"fieldname": "section_break_2", "fieldtype": "Section Break", "label": "Text"},
+  {"fieldname": "provision_text", "fieldtype": "Text Editor", "label": "Operative Text / Treatment"},
+  {"fieldname": "summary", "fieldtype": "Small Text", "label": "Plain-Language Summary"}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Law Library",
+ "name": "Section Provision Version",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Consultant", "read": 1, "report": 1, "export": 1, "print": 1, "email": 1}
+ ],
+ "sort_field": "effective_from",
+ "sort_order": "DESC",
+ "title_field": "title",
+ "track_changes": 1
+}

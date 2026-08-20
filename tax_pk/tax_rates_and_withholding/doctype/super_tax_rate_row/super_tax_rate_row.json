@@ -1,0 +1,22 @@
+{
+ "actions": [],
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": ["slab_from", "slab_to", "rate_percent"],
+ "fields": [
+  {"fieldname": "slab_from", "fieldtype": "Currency", "label": "Income From", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "slab_to", "fieldtype": "Currency", "label": "Income To", "in_list_view": 1, "description": "Leave blank for the top (unbounded) slab."},
+  {"fieldname": "rate_percent", "fieldtype": "Percent", "label": "Rate %", "reqd": 1, "in_list_view": 1}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Rates And Withholding",
+ "name": "Super Tax Rate Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "slab_from",
+ "sort_order": "ASC"
+}

@@ -1,0 +1,37 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "city", "title", "notification_reference", "column_break_1", "effective_from", "effective_to",
+  "section_break_1", "rows"
+ ],
+ "fields": [
+  {"fieldname": "city", "fieldtype": "Data", "label": "City", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "title", "fieldtype": "Data", "label": "Title", "read_only": 1},
+  {"fieldname": "notification_reference", "fieldtype": "Link", "label": "Notification (SRO)", "options": "SRO", "description": "Section 68(4) valuation tables are notified by the FBR by SRO, city by city."},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "effective_from", "fieldtype": "Date", "label": "Effective From", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "effective_to", "fieldtype": "Date", "label": "Effective To"},
+  {"fieldname": "section_break_1", "fieldtype": "Section Break", "label": "Valuation Rows"},
+  {"fieldname": "rows", "fieldtype": "Table", "label": "Valuation Rows", "options": "Property Valuation Table Row"}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Rates And Withholding",
+ "name": "Property Valuation Table",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Consultant", "read": 1, "report": 1, "export": 1, "print": 1, "email": 1}
+ ],
+ "sort_field": "effective_from",
+ "sort_order": "DESC",
+ "title_field": "title",
+ "track_changes": 1
+}

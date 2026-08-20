@@ -1,0 +1,40 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "exemption_title", "exemption_type", "schedule_entry", "section", "column_break_1", "taxpayer_category",
+  "income_head", "tax_year", "effective_from", "effective_to", "conditions"
+ ],
+ "fields": [
+  {"fieldname": "exemption_title", "fieldtype": "Data", "label": "Exemption Title", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "exemption_type", "fieldtype": "Select", "label": "Exemption Type", "options": "Exemption from Total Income (Part I)\nReduction in Tax Rate (Part II)\nReduction in Tax Liability (Part III)\nExemption from Specific Provision (Part IV)", "reqd": 1, "in_list_view": 1, "description": "Second Schedule structure"},
+  {"fieldname": "schedule_entry", "fieldtype": "Link", "label": "Schedule Entry", "options": "Tax Schedule Entry"},
+  {"fieldname": "section", "fieldtype": "Link", "label": "Section", "options": "Income Tax Section"},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "taxpayer_category", "fieldtype": "Select", "label": "Taxpayer Category", "options": "Individual\nAssociation of Persons (AOP)\nCompany\nAll", "default": "All", "in_list_view": 1},
+  {"fieldname": "income_head", "fieldtype": "Select", "label": "Head of Income", "options": "\nSalary\nIncome from Property\nIncome from Business\nCapital Gains\nIncome from Other Sources\nNot Head-Specific"},
+  {"fieldname": "tax_year", "fieldtype": "Link", "label": "Tax Year", "options": "Tax Year", "in_list_view": 1},
+  {"fieldname": "effective_from", "fieldtype": "Date", "label": "Effective From", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "effective_to", "fieldtype": "Date", "label": "Effective To"},
+  {"fieldname": "conditions", "fieldtype": "Text Editor", "label": "Conditions"}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Rates And Withholding",
+ "name": "Exemption Rule",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Consultant", "read": 1, "report": 1, "export": 1, "print": 1, "email": 1}
+ ],
+ "sort_field": "effective_from",
+ "sort_order": "DESC",
+ "title_field": "exemption_title",
+ "track_changes": 1
+}

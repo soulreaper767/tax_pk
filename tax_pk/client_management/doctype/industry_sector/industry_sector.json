@@ -1,0 +1,28 @@
+{
+ "actions": [],
+ "autoname": "field:sector_name",
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["sector_name", "category", "special_regime_note"],
+ "fields": [
+  {"fieldname": "sector_name", "fieldtype": "Data", "label": "Sector Name", "reqd": 1, "unique": 1, "in_list_view": 1},
+  {"fieldname": "category", "fieldtype": "Select", "label": "Category", "options": "Manufacturing\nTrading\nServices\nConstruction\nReal Estate\nTextile\nIT & IT-enabled Services (Export)\nAgriculture\nBanking & Financial\nInsurance\nNon-Profit / NPO\nOther", "in_list_view": 1},
+  {"fieldname": "special_regime_note", "fieldtype": "Small Text", "label": "Special Regime Note", "description": "e.g. \"Export of IT/ITeS services - concessionary regime under Section 154A\""}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Client Management",
+ "name": "Industry Sector",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Consultant", "read": 1, "report": 1, "export": 1, "print": 1, "email": 1}
+ ],
+ "sort_field": "sector_name",
+ "sort_order": "ASC",
+ "track_changes": 1
+}

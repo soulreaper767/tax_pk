@@ -1,0 +1,39 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "applicable_section", "taxpayer_category", "title", "tax_year", "column_break_1", "effective_from", "effective_to",
+  "section_break_1", "slabs", "remarks"
+ ],
+ "fields": [
+  {"fieldname": "applicable_section", "fieldtype": "Link", "label": "Applicable Section", "options": "Income Tax Section", "description": "e.g. 4B (Super Tax on high earning persons) or 4C (Super Tax for rehabilitation)"},
+  {"fieldname": "taxpayer_category", "fieldtype": "Select", "label": "Taxpayer Category", "options": "Individual\nAssociation of Persons (AOP)\nCompany\nAll", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "title", "fieldtype": "Data", "label": "Title", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "tax_year", "fieldtype": "Link", "label": "Tax Year", "options": "Tax Year", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "effective_from", "fieldtype": "Date", "label": "Effective From", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "effective_to", "fieldtype": "Date", "label": "Effective To"},
+  {"fieldname": "section_break_1", "fieldtype": "Section Break", "label": "Slabs"},
+  {"fieldname": "slabs", "fieldtype": "Table", "label": "Slabs", "options": "Super Tax Rate Row"},
+  {"fieldname": "remarks", "fieldtype": "Small Text", "label": "Remarks"}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Rates And Withholding",
+ "name": "Super Tax Rate",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Consultant", "read": 1, "report": 1, "export": 1, "print": 1, "email": 1}
+ ],
+ "sort_field": "effective_from",
+ "sort_order": "DESC",
+ "title_field": "title",
+ "track_changes": 1
+}

@@ -1,0 +1,32 @@
+{
+ "actions": [],
+ "autoname": "format:C-{circular_number}",
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["circular_number", "circular_date", "subject", "column_break_1", "related_section", "attach", "text"],
+ "fields": [
+  {"fieldname": "circular_number", "fieldtype": "Data", "label": "Circular Number", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "circular_date", "fieldtype": "Date", "label": "Circular Date", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "subject", "fieldtype": "Data", "label": "Subject", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "related_section", "fieldtype": "Link", "label": "Related Section", "options": "Income Tax Section"},
+  {"fieldname": "attach", "fieldtype": "Attach", "label": "Attach Circular"},
+  {"fieldname": "text", "fieldtype": "Text Editor", "label": "Text / Clarification"}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Law Library",
+ "name": "Circular",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Consultant", "read": 1, "report": 1, "export": 1, "print": 1, "email": 1}
+ ],
+ "sort_field": "circular_date",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

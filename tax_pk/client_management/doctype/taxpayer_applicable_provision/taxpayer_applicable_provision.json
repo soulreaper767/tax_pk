@@ -1,0 +1,25 @@
+{
+ "actions": [],
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": ["section", "section_title", "head_of_income", "relevance_reason", "provision_version", "treatment_summary"],
+ "fields": [
+  {"fieldname": "section", "fieldtype": "Link", "label": "Section", "options": "Income Tax Section", "in_list_view": 1},
+  {"fieldname": "section_title", "fieldtype": "Data", "label": "Title", "fetch_from": "section.title", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "head_of_income", "fieldtype": "Data", "label": "Head of Income", "fetch_from": "section.head_of_income", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "relevance_reason", "fieldtype": "Data", "label": "Why Applicable", "in_list_view": 1},
+  {"fieldname": "provision_version", "fieldtype": "Link", "label": "Provision Version as of Tax Year", "options": "Section Provision Version"},
+  {"fieldname": "treatment_summary", "fieldtype": "Small Text", "label": "Treatment Summary", "fetch_from": "provision_version.summary", "read_only": 1}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Client Management",
+ "name": "Taxpayer Applicable Provision",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "section",
+ "sort_order": "ASC"
+}

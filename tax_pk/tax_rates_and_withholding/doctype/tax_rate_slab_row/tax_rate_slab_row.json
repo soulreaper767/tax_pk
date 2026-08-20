@@ -1,0 +1,24 @@
+{
+ "actions": [],
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": ["slab_from", "slab_to", "fixed_amount", "rate_percent_on_excess", "note"],
+ "fields": [
+  {"fieldname": "slab_from", "fieldtype": "Currency", "label": "Taxable Income From", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "slab_to", "fieldtype": "Currency", "label": "Taxable Income To", "description": "Leave blank for the top (unbounded) slab.", "in_list_view": 1},
+  {"fieldname": "fixed_amount", "fieldtype": "Currency", "label": "Fixed Amount", "in_list_view": 1},
+  {"fieldname": "rate_percent_on_excess", "fieldtype": "Percent", "label": "Rate % on Amount Exceeding Slab From", "in_list_view": 1},
+  {"fieldname": "note", "fieldtype": "Data", "label": "Note"}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Rates And Withholding",
+ "name": "Tax Rate Slab Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "slab_from",
+ "sort_order": "ASC"
+}

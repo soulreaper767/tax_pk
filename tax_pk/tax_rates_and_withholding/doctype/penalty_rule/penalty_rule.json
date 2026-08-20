@@ -1,0 +1,44 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "default_type", "section", "title", "column_break_1", "tax_year", "effective_from", "effective_to",
+  "section_break_1", "penalty_basis", "penalty_amount", "penalty_percent", "minimum_penalty", "maximum_penalty",
+  "remarks"
+ ],
+ "fields": [
+  {"fieldname": "default_type", "fieldtype": "Data", "label": "Default / Offence", "reqd": 1, "in_list_view": 1, "description": "e.g. Late filing of return, Non-filing of withholding statement, Concealment of income"},
+  {"fieldname": "section", "fieldtype": "Link", "label": "Section", "options": "Income Tax Section", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "title", "fieldtype": "Data", "label": "Title", "read_only": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "tax_year", "fieldtype": "Link", "label": "Tax Year", "options": "Tax Year", "in_list_view": 1},
+  {"fieldname": "effective_from", "fieldtype": "Date", "label": "Effective From", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "effective_to", "fieldtype": "Date", "label": "Effective To"},
+  {"fieldname": "section_break_1", "fieldtype": "Section Break", "label": "Penalty Computation"},
+  {"fieldname": "penalty_basis", "fieldtype": "Select", "label": "Penalty Basis", "options": "Fixed Amount\nPercent of Tax Payable\nPer Day of Default\nHigher of Fixed or Percent", "reqd": 1},
+  {"fieldname": "penalty_amount", "fieldtype": "Currency", "label": "Penalty Amount"},
+  {"fieldname": "penalty_percent", "fieldtype": "Percent", "label": "Penalty %"},
+  {"fieldname": "minimum_penalty", "fieldtype": "Currency", "label": "Minimum Penalty"},
+  {"fieldname": "maximum_penalty", "fieldtype": "Currency", "label": "Maximum Penalty"},
+  {"fieldname": "remarks", "fieldtype": "Small Text", "label": "Remarks"}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Rates And Withholding",
+ "name": "Penalty Rule",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Consultant", "read": 1, "report": 1, "export": 1, "print": 1, "email": 1}
+ ],
+ "sort_field": "effective_from",
+ "sort_order": "DESC",
+ "title_field": "title",
+ "track_changes": 1
+}

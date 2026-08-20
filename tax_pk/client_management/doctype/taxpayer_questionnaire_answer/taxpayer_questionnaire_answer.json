@@ -1,0 +1,23 @@
+{
+ "actions": [],
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": ["sequence", "question_text", "category", "answer_value"],
+ "fields": [
+  {"fieldname": "sequence", "fieldtype": "Int", "label": "Seq", "in_list_view": 1},
+  {"fieldname": "question_text", "fieldtype": "Small Text", "label": "Question", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "category", "fieldtype": "Data", "label": "Category", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "answer_value", "fieldtype": "Small Text", "label": "Answer", "in_list_view": 1}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Client Management",
+ "name": "Taxpayer Questionnaire Answer",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "sequence",
+ "sort_order": "ASC"
+}

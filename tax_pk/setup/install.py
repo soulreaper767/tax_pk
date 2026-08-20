@@ -1,0 +1,342 @@
+"""Seeds run once when the app is installed on a site (see hooks.after_install).
+
+Confidence levels differ deliberately:
+ - Tax Year boundaries are calendar facts -> seeded in full, high confidence.
+ - Finance Act headers (year/title/nominal effective date) -> seeded in full,
+   high confidence on the year/number, lower confidence on the exact assent
+   date (flagged per record).
+ - Law Chapter / Income Tax Section identities (number, title, head of income,
+   section type) are stable facts independent of yearly rate changes ->
+   seeded for the most commonly used sections, high confidence.
+ - Actual RATES (slabs, company rate, super tax, withholding rates) change
+   every Finance Act and are exactly the kind of figure that must not be
+   trusted from a language model's memory. Only a small worked example for
+   TY2026 is seeded, and every such record is explicitly flagged
+   "UNVERIFIED" in its remarks field - a Tax Manager must confirm each one
+   against the actual Finance Act / SRO text before relying on it for a
+   real client.
+"""
+
+import frappe
+
+UNVERIFIED = "UNVERIFIED - confirm against the Finance Act / SRO text before relying on this for a client."
+
+
+def after_install():
+	seed_tax_years()
+	seed_finance_acts()
+	seed_law_chapters()
+	seed_income_tax_sections()
+	seed_tax_schedules()
+	seed_industry_sectors()
+	seed_worked_example_ty2026()
+	frappe.db.commit()
+
+
+def _get_or_insert(doctype, name, values):
+	if frappe.db.exists(doctype, name):
+		return frappe.get_doc(doctype, name)
+	doc = frappe.get_doc({"doctype": doctype, **values})
+	doc.insert(ignore_permissions=True)
+	return doc
+
+
+def seed_tax_years():
+	# FBR convention: Tax Year N = 1 Jul (N-1) to 30 Jun N.
+	for year in range(2019, 2028):
+		_get_or_insert(
+			"Tax Year",
+			str(year),
+			{
+				"tax_year": str(year),
+				"year_type": "Normal",
+				"start_date": f"{year - 1}-07-01",
+				"end_date": f"{year}-06-30",
+			},
+		)
+
+
+def seed_finance_acts():
+	# One Finance Act per year, 2018-2026, effective 1 July of the same year
+	# (start of the tax year it introduces changes for).
+	for year in range(2018, 2027):
+		_get_or_insert(
+			"Finance Act",
+			str(year),
+			{
+				"year": str(year),
+				"title": f"Finance Act, {year}",
+				"effective_from": f"{year}-07-01",
+				"act_date": f"{year}-06-30",
+				"summary": "Header record only - section-by-section change log not yet populated. "
+				+ UNVERIFIED,
+			},
+		)
+
+
+LAW_CHAPTERS = [
+	("I", "Preliminary"),
+	("II", "Charge of Tax"),
+	("III", "Tax on Taxable Income"),
+	("IV", "Common Rules"),
+	("V", "Provisions Governing Persons"),
+	("VI", "Special Industries"),
+	("VII", "International"),
+	("VIII", "Anti-Avoidance"),
+	("IX", "Procedure"),
+	("X", "Penalty"),
+	("XI", "Offences and Prosecution"),
+	("XII", "Appeals"),
+	("XIII", "Alternative Dispute Resolution and Miscellaneous"),
+]
+
+
+def seed_law_chapters():
+	for number, title in LAW_CHAPTERS:
+		_get_or_insert(f"CH-{number}", f"CH-{number}", {"chapter_number": number, "title": title})
+
+
+# (section_number, title, chapter_number, head_of_income, section_type)
+INCOME_TAX_SECTIONS = [
+	("4", "Tax on taxable income", "III", "Not Head-Specific", "Charging"),
+	("4B", "Super tax on high earning persons", "III", "Not Head-Specific", "Charging"),
+	("4C", "Super tax on certain persons", "III", "Not Head-Specific", "Charging"),
+	("5", "Tax on dividends", "III", "Income from Other Sources", "Charging"),
+	("6", "Tax on certain payments to non-residents", "VII", "Income from Other Sources", "Charging"),
+	("7", "Tax on shipping and air transport income of a non-resident", "VII", "Income from Business", "Charging"),
+	("11", "Heads of income", "III", "Not Head-Specific", "Computation"),
+	("12", "Salary", "III", "Salary", "Computation"),
+	("15", "Income from property", "III", "Income from Property", "Computation"),
+	("18", "Income from business", "III", "Income from Business", "Computation"),
+	("37", "Capital gains", "III", "Capital Gains", "Computation"),
+	("39", "Income from other sources", "III", "Income from Other Sources", "Computation"),
+	("61", "Charitable donations", "IV", "Not Head-Specific", "Computation"),
+	("68", "Fair market value", "IV", "Not Head-Specific", "Computation"),
+	("81", "Resident and non-resident persons", "V", "Not Head-Specific", "Definition"),
+	("82", "Resident individual", "V", "Not Head-Specific", "Definition"),
+	("83", "Resident company", "V", "Not Head-Specific", "Definition"),
+	("84", "Resident association of persons", "V", "Not Head-Specific", "Definition"),
+	("105", "Taxation of a permanent establishment in Pakistan", "VII", "Income from Business", "Computation"),
+	("113", "Minimum tax on income of certain persons", "III", "Not Head-Specific", "Charging"),
+	("113C", "Alternative corporate tax", "III", "Not Head-Specific", "Charging"),
+	("114", "Return of income", "IX", "Not Head-Specific", "Procedural / Administrative"),
+	("116", "Wealth statement", "IX", "Not Head-Specific", "Procedural / Administrative"),
+	("121", "Best judgement assessment", "IX", "Not Head-Specific", "Procedural / Administrative"),
+	("122", "Amendment of assessments", "IX", "Not Head-Specific", "Procedural / Administrative"),
+	("122C", "Provisional assessment", "IX", "Not Head-Specific", "Procedural / Administrative"),
+	("127", "Appeal to the Commissioner (Appeals)", "XII", "Not Head-Specific", "Appeal / Dispute Resolution"),
+	("130", "Appellate Tribunal Inland Revenue", "XII", "Not Head-Specific", "Appeal / Dispute Resolution"),
+	("134A", "Alternative Dispute Resolution", "XIII", "Not Head-Specific", "Appeal / Dispute Resolution"),
+	("147", "Advance tax paid by the taxpayer", "IX", "Not Head-Specific", "Withholding / Collection"),
+	("148", "Imports", "IX", "Income from Business", "Withholding / Collection"),
+	("149", "Salary", "IX", "Salary", "Withholding / Collection"),
+	("150", "Dividends", "IX", "Income from Other Sources", "Withholding / Collection"),
+	("151", "Profit on debt", "IX", "Income from Other Sources", "Withholding / Collection"),
+	("152", "Payments to non-residents", "IX", "Not Head-Specific", "Withholding / Collection"),
+	("153", "Payments for goods, services and contracts", "IX", "Income from Business", "Withholding / Collection"),
+	("155", "Income from property", "IX", "Income from Property", "Withholding / Collection"),
+	("156", "Prizes and winnings", "IX", "Income from Other Sources", "Withholding / Collection"),
+	("165", "Statements", "IX", "Not Head-Specific", "Procedural / Administrative"),
+	("177", "Audit", "IX", "Not Head-Specific", "Procedural / Administrative"),
+	("182", "Offences and penalties", "X", "Not Head-Specific", "Penalty"),
+	("205", "Default surcharge", "X", "Not Head-Specific", "Penalty"),
+	("236C", "Advance tax on sale or transfer of immovable property", "IX", "Capital Gains", "Withholding / Collection"),
+	("236K", "Advance tax on purchase or transfer of immovable property", "IX", "Not Head-Specific", "Withholding / Collection"),
+]
+
+
+def seed_income_tax_sections():
+	for number, title, chapter, head, section_type in INCOME_TAX_SECTIONS:
+		pe_relevant = number in ("2(41)", "81", "82", "83", "84", "105", "152")
+		_get_or_insert(
+			"Income Tax Section",
+			number,
+			{
+				"section_number": number,
+				"title": title,
+				"chapter": f"CH-{chapter}",
+				"head_of_income": head,
+				"section_type": section_type,
+				"status": "Active",
+				"applies_to_residents": 1,
+				"applies_to_non_residents": 1,
+				"applies_to_pe": 1 if pe_relevant else 0,
+			},
+		)
+
+
+def seed_tax_schedules():
+	schedules = [
+		("First Schedule", "Rates of Tax"),
+		("Second Schedule", "Exemptions and Tax Concessions"),
+		("Third Schedule", "Depreciation, Initial Allowance and Amortization"),
+		("Fourth Schedule", "Rules for Computation of Insurance Business Profits"),
+		("Fifth Schedule", "Rules for Computation of Profits from Exploration and Production of Petroleum and Mineral Deposits"),
+		("Sixth Schedule", "Rules for Recognized Provident Funds"),
+		("Seventh Schedule", "Rules for Taxation of Banking Companies"),
+	]
+	for number, title in schedules:
+		_get_or_insert("Tax Schedule", number, {"schedule_number": number, "title": title})
+
+
+INDUSTRY_SECTORS = [
+	("Manufacturing - General", "Manufacturing"),
+	("Textile", "Textile"),
+	("Trading / Distribution", "Trading"),
+	("Professional Services", "Services"),
+	("Construction", "Construction"),
+	("Real Estate", "Real Estate"),
+	("IT & IT-enabled Services (Export)", "IT & IT-enabled Services (Export)"),
+	("Agriculture", "Agriculture"),
+	("Banking & Financial Services", "Banking & Financial"),
+	("Insurance", "Insurance"),
+	("Non-Profit Organization", "Non-Profit / NPO"),
+]
+
+
+def seed_industry_sectors():
+	for name, category in INDUSTRY_SECTORS:
+		_get_or_insert("Industry Sector", name, {"sector_name": name, "category": category})
+
+
+def seed_worked_example_ty2026():
+	"""A small, explicitly-flagged proof-of-concept slice for TY2026
+	(1 Jul 2025 - 30 Jun 2026) so the as-of-date engine has something to
+	resolve. Every figure here needs Tax Manager sign-off before real use.
+	"""
+	if not frappe.db.exists("Tax Year", "2026"):
+		return
+
+	tax_year = "2026"
+	efrom, eto = "2025-07-01", "2026-06-30"
+
+	# Individual - Salaried slab (illustrative structure only)
+	if not frappe.db.exists("Tax Rate Slab", {"taxpayer_category": "Individual - Salaried", "tax_year": tax_year}):
+		doc = frappe.get_doc(
+			{
+				"doctype": "Tax Rate Slab",
+				"taxpayer_category": "Individual - Salaried",
+				"tax_year": tax_year,
+				"effective_from": efrom,
+				"effective_to": eto,
+				"section_reference": "12",
+				"remarks": UNVERIFIED,
+				"slabs": [
+					{"slab_from": 0, "slab_to": 600000, "fixed_amount": 0, "rate_percent_on_excess": 0},
+					{"slab_from": 600000, "slab_to": 1200000, "fixed_amount": 0, "rate_percent_on_excess": 1},
+					{"slab_from": 1200000, "slab_to": 2200000, "fixed_amount": 6000, "rate_percent_on_excess": 11},
+					{"slab_from": 2200000, "slab_to": 3200000, "fixed_amount": 116000, "rate_percent_on_excess": 23},
+					{"slab_from": 3200000, "slab_to": 4100000, "fixed_amount": 346000, "rate_percent_on_excess": 30},
+					{"slab_from": 4100000, "slab_to": None, "fixed_amount": 616000, "rate_percent_on_excess": 35},
+				],
+			}
+		)
+		doc.insert(ignore_permissions=True)
+
+	# Individual - Non-Salaried / AOP slab (illustrative structure only)
+	if not frappe.db.exists("Tax Rate Slab", {"taxpayer_category": "Individual - Non-Salaried", "tax_year": tax_year}):
+		doc = frappe.get_doc(
+			{
+				"doctype": "Tax Rate Slab",
+				"taxpayer_category": "Individual - Non-Salaried",
+				"tax_year": tax_year,
+				"effective_from": efrom,
+				"effective_to": eto,
+				"section_reference": "18",
+				"remarks": UNVERIFIED,
+				"slabs": [
+					{"slab_from": 0, "slab_to": 600000, "fixed_amount": 0, "rate_percent_on_excess": 0},
+					{"slab_from": 600000, "slab_to": 1200000, "fixed_amount": 0, "rate_percent_on_excess": 15},
+					{"slab_from": 1200000, "slab_to": 1600000, "fixed_amount": 90000, "rate_percent_on_excess": 20},
+					{"slab_from": 1600000, "slab_to": 3200000, "fixed_amount": 170000, "rate_percent_on_excess": 30},
+					{"slab_from": 3200000, "slab_to": 5600000, "fixed_amount": 650000, "rate_percent_on_excess": 40},
+					{"slab_from": 5600000, "slab_to": None, "fixed_amount": 1610000, "rate_percent_on_excess": 45},
+				],
+			}
+		)
+		doc.insert(ignore_permissions=True)
+
+	# Company rates (illustrative)
+	for company_type, rate in [
+		("Public Company", 29),
+		("Private Company", 29),
+		("Small Company", 20),
+		("Banking Company", 39),
+	]:
+		if not frappe.db.exists("Company Tax Rate", {"company_type": company_type, "tax_year": tax_year}):
+			frappe.get_doc(
+				{
+					"doctype": "Company Tax Rate",
+					"company_type": company_type,
+					"tax_year": tax_year,
+					"effective_from": efrom,
+					"effective_to": eto,
+					"rate_percent": rate,
+					"section_reference": "4",
+					"remarks": UNVERIFIED,
+				}
+			).insert(ignore_permissions=True)
+
+	# Super tax (4C) - illustrative bracket structure
+	if not frappe.db.exists("Super Tax Rate", {"taxpayer_category": "All", "tax_year": tax_year}):
+		frappe.get_doc(
+			{
+				"doctype": "Super Tax Rate",
+				"applicable_section": "4C",
+				"taxpayer_category": "All",
+				"tax_year": tax_year,
+				"effective_from": efrom,
+				"effective_to": eto,
+				"remarks": UNVERIFIED,
+				"slabs": [
+					{"slab_from": 0, "slab_to": 150000000, "rate_percent": 0},
+					{"slab_from": 150000000, "slab_to": 200000000, "rate_percent": 1},
+					{"slab_from": 200000000, "slab_to": 250000000, "rate_percent": 2},
+					{"slab_from": 250000000, "slab_to": 300000000, "rate_percent": 3},
+					{"slab_from": 300000000, "slab_to": 350000000, "rate_percent": 4},
+					{"slab_from": 350000000, "slab_to": 400000000, "rate_percent": 6},
+					{"slab_from": 400000000, "slab_to": 500000000, "rate_percent": 8},
+					{"slab_from": 500000000, "slab_to": None, "rate_percent": 10},
+				],
+			}
+		).insert(ignore_permissions=True)
+
+	# Withholding tax rates - a handful of the most common sections (illustrative)
+	wht_rows = [
+		("149", "Salary", "All", "Not Applicable", "Adjustable / Advance Tax", 0),
+		("151", "Profit on Debt", "All", "Filer", "Final Tax", 15),
+		("151", "Profit on Debt", "All", "Non-Filer", "Final Tax", 15),
+		("153", "Goods", "Company", "Filer", "Minimum Tax", 4),
+		("153", "Goods", "Individual", "Filer", "Minimum Tax", 4.5),
+		("153", "Services", "Company", "Filer", "Minimum Tax", 4),
+		("155", "Rent - Immovable Property", "All", "Filer", "Adjustable / Advance Tax", 10),
+		("156", "Prizes and Winnings", "All", "Filer", "Final Tax", 20),
+		("236C", "Sale of Immovable Property", "All", "Filer", "Adjustable / Advance Tax", 3),
+		("236K", "Purchase of Immovable Property", "All", "Filer", "Adjustable / Advance Tax", 3),
+	]
+	for section, nature, recipient, filer, treatment, rate in wht_rows:
+		if not frappe.db.exists(
+			"Withholding Tax Rate",
+			{
+				"section": section,
+				"payment_nature": nature,
+				"recipient_category": recipient,
+				"filer_status": filer,
+				"tax_year": tax_year,
+			},
+		):
+			frappe.get_doc(
+				{
+					"doctype": "Withholding Tax Rate",
+					"section": section,
+					"payment_nature": nature,
+					"recipient_category": recipient,
+					"filer_status": filer,
+					"tax_year": tax_year,
+					"effective_from": efrom,
+					"effective_to": eto,
+					"rate_percent": rate,
+					"tax_treatment": treatment,
+					"remarks": UNVERIFIED,
+				}
+			).insert(ignore_permissions=True)

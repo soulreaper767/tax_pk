@@ -1,0 +1,32 @@
+{
+ "actions": [],
+ "autoname": "format:SRO-{sro_number}",
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["sro_number", "sro_date", "subject", "column_break_1", "issued_under_section", "attach", "text"],
+ "fields": [
+  {"fieldname": "sro_number", "fieldtype": "Data", "label": "SRO Number", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "sro_date", "fieldtype": "Date", "label": "SRO Date", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "subject", "fieldtype": "Data", "label": "Subject", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "issued_under_section", "fieldtype": "Link", "label": "Issued Under Section", "options": "Income Tax Section"},
+  {"fieldname": "attach", "fieldtype": "Attach", "label": "Attach Notification"},
+  {"fieldname": "text", "fieldtype": "Text Editor", "label": "Text / Summary"}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Law Library",
+ "name": "SRO",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Consultant", "read": 1, "report": 1, "export": 1, "print": 1, "email": 1}
+ ],
+ "sort_field": "sro_date",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

@@ -1,0 +1,26 @@
+{
+ "actions": [],
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": ["sequence", "question_text", "category", "answer_type", "select_options", "mandatory", "help_text"],
+ "fields": [
+  {"fieldname": "sequence", "fieldtype": "Int", "label": "Seq", "in_list_view": 1},
+  {"fieldname": "question_text", "fieldtype": "Small Text", "label": "Question", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "category", "fieldtype": "Select", "label": "Category", "options": "Business Nature\nSector-Specific\nCompliance History\nInternational / Cross-Border\nOther", "in_list_view": 1},
+  {"fieldname": "answer_type", "fieldtype": "Select", "label": "Answer Type", "options": "Yes/No\nText\nNumber\nDate\nSelect", "default": "Yes/No", "in_list_view": 1},
+  {"fieldname": "select_options", "fieldtype": "Small Text", "label": "Select Options (newline separated)", "depends_on": "eval:doc.answer_type=='Select'"},
+  {"fieldname": "mandatory", "fieldtype": "Check", "label": "Mandatory", "default": "1"},
+  {"fieldname": "help_text", "fieldtype": "Data", "label": "Help Text"}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Client Management",
+ "name": "Taxpayer Questionnaire Question",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "sequence",
+ "sort_order": "ASC"
+}

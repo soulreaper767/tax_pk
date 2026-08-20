@@ -1,0 +1,37 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "compliance_type", "title", "tax_year", "column_break_1", "due_date", "extended_due_date", "section_reference",
+  "remarks"
+ ],
+ "fields": [
+  {"fieldname": "compliance_type", "fieldtype": "Select", "label": "Compliance Type", "options": "Annual Income Tax Return - Individual/AOP\nAnnual Income Tax Return - Company\nWealth Statement\nWithholding Statement - Monthly\nWithholding Statement - Annual\nAdvance Tax - Quarterly (147)\nAnnual Return - NPO\nTransfer Pricing Documentation", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "title", "fieldtype": "Data", "label": "Title", "read_only": 1},
+  {"fieldname": "tax_year", "fieldtype": "Link", "label": "Tax Year", "options": "Tax Year", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "due_date", "fieldtype": "Date", "label": "Statutory Due Date", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "extended_due_date", "fieldtype": "Date", "label": "Extended Due Date (if any)", "in_list_view": 1},
+  {"fieldname": "section_reference", "fieldtype": "Link", "label": "Section Reference", "options": "Income Tax Section"},
+  {"fieldname": "remarks", "fieldtype": "Small Text", "label": "Remarks"}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Rates And Withholding",
+ "name": "Statutory Due Date",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Consultant", "read": 1, "report": 1, "export": 1, "print": 1, "email": 1}
+ ],
+ "sort_field": "due_date",
+ "sort_order": "DESC",
+ "title_field": "title",
+ "track_changes": 1
+}
