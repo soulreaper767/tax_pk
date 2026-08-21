@@ -10,6 +10,29 @@ complete end to end (client intake -> workings -> return/wealth statement
 computation -> reports/dashboard); what remains is populating accurate rate
 data, which the user is supplying separately.
 
+## Before installing on a site that already has other apps
+
+Frappe `Module Def` names are global per site, not scoped per app — two apps
+cannot both register a module with the same name. This app originally used a
+module called "Client Management", which collided with an existing module of
+the same name from another installed app on one deployment and aborted the
+install partway through. It's now namespaced as **Tax Client Management**.
+The other four module names (`Tax Law Library`, `Tax Rates And Withholding`,
+`Tax Workings`, `Tax Returns`) are unverified against any other apps already
+on your site — if you have other custom apps installed, check their
+`modules.txt` for a collision before running `install-app`.
+
+If an install ever fails partway through (check for a "Duplicate entry ...
+for key 'PRIMARY'" error on `Module Def`), **do not run `bench migrate`
+afterward without first checking whether the failure left any other app's
+doctypes/workspaces in an inconsistent state** — Frappe's migrate step
+deletes doctypes/workspaces it considers "orphaned," and a partially-failed
+install can make it misidentify data belonging to a different app as
+orphaned. `bench migrate` takes an automatic backup before applying schema
+changes unless you pass `--skip-backup`; check
+`sites/<site>/private/backups/` if you need to confirm nothing else was
+affected.
+
 ## Install (on your bench)
 
 ```bash
@@ -65,7 +88,7 @@ Modules:
   Rate, Withholding Tax Rate, Tax Credit Rule, Exemption Rule, Penalty Rule,
   Default Surcharge Rate, Depreciation Rate, Property Valuation Table,
   Statutory Due Date
-- **Client Management** — Taxpayer (with automated residential-status
+- **Tax Client Management** — Taxpayer (with automated residential-status
   determination per s.82/83/84 and permanent-establishment tracking per
   s.2(41)), Taxpayer Questionnaire Template/Response (per-tax-year intake
   that resolves which sections apply to a given client), Industry Sector,
