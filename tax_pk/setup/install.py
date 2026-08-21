@@ -33,6 +33,7 @@ def after_install():
 	seed_income_tax_sections()
 	seed_tax_schedules()
 	seed_industry_sectors()
+	seed_payment_natures()
 	seed_worked_example_ty2026()
 	frappe.db.commit()
 
@@ -201,6 +202,32 @@ INDUSTRY_SECTORS = [
 def seed_industry_sectors():
 	for name, category in INDUSTRY_SECTORS:
 		_get_or_insert("Industry Sector", name, {"sector_name": name, "category": category})
+
+
+PAYMENT_NATURES = [
+	("Salary", "Other"),
+	("Profit on Debt - Bank/Financial Institution Deposit", "Financial"),
+	("Profit on Debt - Government Securities", "Financial"),
+	("Profit on Debt - Other Cases", "Financial"),
+	("Goods", "Goods"),
+	("Goods - Toll Manufacturing", "Goods"),
+	("Services - Independent Professional", "Services"),
+	("Services - Advertising (Electronic/Print Media)", "Services"),
+	("Services - Terminal/Port Operating", "Services"),
+	("Services - Other", "Services"),
+	("Rent - Immovable Property", "Rent"),
+	("Prizes and Winnings", "Other"),
+	("Sale of Immovable Property", "Property"),
+	("Purchase of Immovable Property", "Property"),
+]
+
+
+def seed_payment_natures():
+	# A user-managed reference list (add/remove freely from the Payment
+	# Nature list view) that Withholding Tax Rate and Payment WHT Voucher
+	# both link to, so payment-nature spelling stays consistent across records.
+	for name, category in PAYMENT_NATURES:
+		_get_or_insert("Payment Nature", name, {"nature_name": name, "category": category})
 
 
 def seed_worked_example_ty2026():

@@ -12,7 +12,7 @@
  ],
  "fields": [
   {"fieldname": "section", "fieldtype": "Link", "label": "Section", "options": "Income Tax Section", "reqd": 1, "in_list_view": 1},
-  {"fieldname": "payment_nature", "fieldtype": "Data", "label": "Nature of Payment", "reqd": 1, "in_list_view": 1, "description": "e.g. Goods, Services, Contracts, Rent, Prizes and Winnings, Profit on Debt, Sale/Purchase of Immovable Property"},
+  {"fieldname": "payment_nature", "fieldtype": "Link", "options": "Payment Nature", "label": "Nature of Payment", "reqd": 1, "in_list_view": 1, "description": "Add new payment natures from the Payment Nature list if the one you need isn't there yet."},
   {"fieldname": "title", "fieldtype": "Data", "label": "Title", "read_only": 1, "in_list_view": 1},
   {"fieldname": "column_break_1", "fieldtype": "Column Break"},
   {"fieldname": "recipient_category", "fieldtype": "Select", "label": "Recipient Category", "options": "Individual\nAssociation of Persons (AOP)\nCompany\nAll", "default": "All", "in_list_view": 1},

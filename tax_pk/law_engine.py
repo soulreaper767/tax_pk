@@ -74,15 +74,33 @@ def assert_no_overlap(doctype: str, doc, identity_fields: list[str]):
 
 
 @frappe.whitelist()
-def get_wht_rate(section: str, as_of_date, payment_nature: str | None = None, filer_status: str | None = None):
+def get_wht_rate(
+	section: str,
+	as_of_date,
+	payment_nature: str | None = None,
+	filer_status: str | None = None,
+	recipient_category: str | None = None,
+):
 	"""Whitelisted lookup used by the client/consultant UI: what withholding
-	rate applied to a given section/payment nature/filer status on a given date.
+	rate applied to a given section/payment nature/recipient category/filer
+	status on a given date.
+
+	`recipient_category` falls back to "All" if no exact match is found for
+	the specific category, since many Withholding Tax Rate rows are filed
+	under "All" when the source doesn't distinguish by recipient type.
 	"""
 	filters = {"section": section}
 	if payment_nature:
 		filters["payment_nature"] = payment_nature
 	if filer_status:
 		filters["filer_status"] = filer_status
+
+	if recipient_category:
+		doc = get_effective_record("Withholding Tax Rate", {**filters, "recipient_category": recipient_category}, as_of_date)
+		if doc:
+			return doc.as_dict()
+		doc = get_effective_record("Withholding Tax Rate", {**filters, "recipient_category": "All"}, as_of_date)
+		return doc.as_dict() if doc else None
 
 	doc = get_effective_record("Withholding Tax Rate", filters, as_of_date)
 	return doc.as_dict() if doc else None

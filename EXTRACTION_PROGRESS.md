@@ -125,24 +125,56 @@ and likely the source for "checklists" the user asked about — many
 rules specify document/particulars checklists for claiming deductions).
 Read the Rules' own table of contents first when this phase starts.
 
-## Bookkeeping / WHT-on-payments features (new, in progress this session)
-User asked for: applicable WHT rate lookup by payment nature + payee
-status (for bookkeeping), tax workings, WHT workings, relevant reports,
-and compliance checks across entry types. Being built as:
-- **Payment WHT Voucher** (doctype, module Tax Workings) — bookkeeping
-  tool: given payee category/filer status + payment nature/section/date/
-  gross amount, auto-resolve rate+treatment and compute tax to withhold
-  + net payable. Mirrors the existing `Withholding Tax Deduction`
-  (client-as-recipient) from the agent-side (client-as-payer)
-  perspective.
-- **WHT Rate Finder** (report, module Tax Rates And Withholding) — pure
-  lookup, no record required.
-- **Payment WHT Summary** (report) — aggregates Payment WHT Vouchers.
-- **Tax Rule Compliance Check** (report) — flags entries (Income Entry /
-  Expense Entry / Payment WHT Voucher / Withholding Tax Deduction) where
-  no rate/section could be resolved.
-- Wire into `hooks.py` fixtures / workspace as needed.
+## Bookkeeping / WHT-on-payments features — DONE this session
+- **Payment Nature** (doctype, module Tax Rates And Withholding) — new
+  user-managed master list (add/remove freely from its list view).
+  `Withholding Tax Rate.payment_nature` and `Withholding Tax Deduction.
+  payment_nature` were both converted from free-text Data fields to Link
+  fields against this, so payment-nature spelling stays consistent
+  everywhere. Seeded with the 14 distinct natures already in use.
+- **Payment WHT Voucher** (doctype, module Tax Workings) — the
+  bookkeeping tool: given payee category/filer status + payment nature/
+  section/date/gross amount, auto-resolves rate+treatment via
+  `law_engine.get_wht_rate` and computes tax to withhold + net payable
+  (with a manual-override checkbox for edge cases). Mirrors the existing
+  `Withholding Tax Deduction` (client-as-recipient) from the agent side
+  (client-as-payer).
+- `law_engine.get_wht_rate` extended with a `recipient_category`
+  parameter (falls back to "All" if no exact match) - needed since
+  several of the newly-sourced rates differ by payee type.
+  `Withholding Tax Deduction` updated to pass the taxpayer's own type/ATL
+  status into this automatically.
+- **WHT Rate Finder** (report, Tax Rates And Withholding) — pure lookup,
+  no record required: filters on section/payment nature/recipient
+  category/filer status/as-of date, optional gross amount to compute tax.
+- **Payment WHT Summary** (report, Tax Workings) — aggregates Payment WHT
+  Vouchers by taxpayer/tax year.
+- **Tax Rule Compliance Check** (report, Tax Workings) — flags Income
+  Entry / Withholding Tax Deduction / Payment WHT Voucher records where
+  no rate/law record could be resolved as of their own date.
 
-Status: see conversation / git log for what's actually landed — this
-section describes intent, check `tax_pk/tax_workings/doctype/` and
-`tax_pk/tax_rates_and_withholding/report/` for what exists.
+## ERPNext integration — DONE this session
+Site already has ERPNext installed. Rather than keep bookkeeping fully
+separate, added Pakistan-specific custom fields (fixtures/custom_field.json,
+all `tax_pk_`-prefixed) to ERPNext's own Supplier, Customer, Purchase
+Invoice, Sales Invoice, and Payment Entry: NTN/CNIC, taxpayer category,
+filer status, and a default WHT section/payment nature per party. A new
+`tax_pk/erpnext_integration.py`, wired via `hooks.py` `doc_events` on
+`validate`, auto-resolves the rate/treatment/amount directly on those
+native documents as of their posting date - informational only, doesn't
+touch ERPNext's own Tax Withholding Category/apply_tds mechanism or post
+any GL entry. Degrades silently (never blocks saving) if fields are
+blank or ERPNext isn't installed.
+
+## Workspace — renamed and rebuilt this session
+Renamed from "Tax Practice" to **"Pakistan Income Tax"** (matches the
+app title exactly, more distinctive to search for) - `hooks.py`'s
+fixture filter updated to match; the old "Tax Practice" record will be
+cleaned up automatically by `bench migrate`'s orphan-workspace removal
+once this is deployed, no manual deletion needed. Rebuilt with 6 card
+groups (Client Management / Tax Law Library / Rates & Withholding / Tax
+Workings / Tax Returns & Statements / Reports) covering all 51 doctypes
+and all 7 reports, plus 11 top-level shortcuts. Every `link_to` was
+cross-checked against actual doctype/report names before committing (a
+script comparing the fixture against every doctype/report JSON in the
+repo) - no broken links.

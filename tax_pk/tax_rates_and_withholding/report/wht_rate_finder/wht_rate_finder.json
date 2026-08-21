@@ -1,0 +1,28 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "creation": "2026-08-22 00:00:00.000000",
+ "disabled": 0,
+ "doctype": "Report",
+ "filters": [
+  {"fieldname": "section", "fieldtype": "Link", "label": "Section", "options": "Income Tax Section"},
+  {"fieldname": "payment_nature", "fieldtype": "Link", "label": "Payment Nature", "options": "Payment Nature"},
+  {"fieldname": "recipient_category", "fieldtype": "Select", "label": "Recipient Category", "options": "\nIndividual\nAssociation of Persons (AOP)\nCompany\nAll"},
+  {"fieldname": "filer_status", "fieldtype": "Select", "label": "Filer Status", "options": "\nFiler\nNon-Filer\nLate Filer\nNot Applicable"},
+  {"fieldname": "as_of_date", "fieldtype": "Date", "label": "As of Date", "default": "Today"},
+  {"fieldname": "gross_amount", "fieldtype": "Currency", "label": "Gross Amount (optional, to compute tax)"}
+ ],
+ "is_standard": "Yes",
+ "modified": "2026-08-22 00:00:00.000000",
+ "module": "Tax Rates And Withholding",
+ "name": "WHT Rate Finder",
+ "prepared_report": 0,
+ "ref_doctype": "Withholding Tax Rate",
+ "report_name": "WHT Rate Finder",
+ "report_type": "Script Report",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "Tax Manager"},
+  {"role": "Tax Consultant"}
+ ]
+}

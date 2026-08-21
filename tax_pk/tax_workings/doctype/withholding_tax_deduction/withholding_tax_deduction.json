@@ -15,7 +15,7 @@
   {"fieldname": "title", "fieldtype": "Data", "label": "Title", "read_only": 1, "hidden": 1},
   {"fieldname": "column_break_1", "fieldtype": "Column Break"},
   {"fieldname": "section", "fieldtype": "Link", "label": "Section", "options": "Income Tax Section", "reqd": 1, "in_list_view": 1},
-  {"fieldname": "payment_nature", "fieldtype": "Data", "label": "Nature of Payment", "in_list_view": 1},
+  {"fieldname": "payment_nature", "fieldtype": "Link", "options": "Payment Nature", "label": "Nature of Payment", "in_list_view": 1},
   {"fieldname": "transaction_date", "fieldtype": "Date", "label": "Transaction Date", "reqd": 1, "in_list_view": 1},
   {"fieldname": "section_break_1", "fieldtype": "Section Break", "label": "Amounts"},
   {"fieldname": "gross_amount", "fieldtype": "Currency", "label": "Gross Amount", "reqd": 1, "in_list_view": 1},
