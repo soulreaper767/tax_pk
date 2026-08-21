@@ -68,7 +68,7 @@ def apply_slab(slab_doc, taxable_income):
 
 	applicable_row = None
 	for row in rows:
-		if taxable_income >= flt(row.slab_from) and (row.slab_to is None or taxable_income <= flt(row.slab_to)):
+		if taxable_income >= flt(row.slab_from) and (not row.slab_to or taxable_income <= flt(row.slab_to)):
 			applicable_row = row
 			break
 	if applicable_row is None and rows:
@@ -138,9 +138,11 @@ def compute_super_tax(taxpayer, tax_year, taxable_income):
 	rows = sorted(rate_doc.slabs, key=lambda r: flt(r.slab_from))
 	applicable_row = None
 	for row in rows:
-		if taxable_income >= flt(row.slab_from) and (row.slab_to is None or taxable_income <= flt(row.slab_to)):
+		if taxable_income >= flt(row.slab_from) and (not row.slab_to or taxable_income <= flt(row.slab_to)):
 			applicable_row = row
 			break
+	if applicable_row is None and rows and taxable_income >= flt(rows[-1].slab_from):
+		applicable_row = rows[-1]
 
 	if not applicable_row:
 		return 0.0, f"Below Super Tax threshold ({rate_doc.name})"
