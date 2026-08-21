@@ -264,73 +264,139 @@ def seed_worked_example_ty2026():
 		)
 		doc.insert(ignore_permissions=True)
 
-	# Individual - Non-Salaried / AOP slab (illustrative structure only)
-	if not frappe.db.exists("Tax Rate Slab", {"taxpayer_category": "Individual - Non-Salaried", "tax_year": tax_year}):
-		doc = frappe.get_doc(
-			{
-				"doctype": "Tax Rate Slab",
-				"taxpayer_category": "Individual - Non-Salaried",
-				"tax_year": tax_year,
-				"effective_from": efrom,
-				"effective_to": eto,
-				"section_reference": "18",
-				"remarks": UNVERIFIED,
-				"slabs": [
-					{"slab_from": 0, "slab_to": 600000, "fixed_amount": 0, "rate_percent_on_excess": 0},
-					{"slab_from": 600000, "slab_to": 1200000, "fixed_amount": 0, "rate_percent_on_excess": 15},
-					{"slab_from": 1200000, "slab_to": 1600000, "fixed_amount": 90000, "rate_percent_on_excess": 20},
-					{"slab_from": 1600000, "slab_to": 3200000, "fixed_amount": 170000, "rate_percent_on_excess": 30},
-					{"slab_from": 3200000, "slab_to": 5600000, "fixed_amount": 650000, "rate_percent_on_excess": 40},
-					{"slab_from": 5600000, "slab_to": None, "fixed_amount": 1610000, "rate_percent_on_excess": 45},
-				],
-			}
-		)
-		doc.insert(ignore_permissions=True)
-
-	# Company rates (illustrative)
-	for company_type, rate in [
-		("Public Company", 29),
-		("Private Company", 29),
-		("Small Company", 20),
-		("Banking Company", 39),
-	]:
-		if not frappe.db.exists("Company Tax Rate", {"company_type": company_type, "tax_year": tax_year}):
+	# Individual - Non-Salaried slab, TY2026 & TY2027 (Finance Act 2023 table;
+	# First Schedule Part I, Division I, para (1) - unchanged by FA2025/2026,
+	# confirmed via visual PDF check, see EXTRACTION_PROGRESS.md)
+	# AOP is explicitly carved out of para (1) by "Subject to clause (2)" and
+	# has its OWN separate table (below) - it is not the same as non-salaried
+	# individuals, correcting an earlier seed that conflated the two.
+	non_salaried_slabs = [
+		{"slab_from": 0, "slab_to": 600000, "fixed_amount": 0, "rate_percent_on_excess": 0},
+		{"slab_from": 600000, "slab_to": 800000, "fixed_amount": 0, "rate_percent_on_excess": 5},
+		{"slab_from": 800000, "slab_to": 1200000, "fixed_amount": 10000, "rate_percent_on_excess": 12.5},
+		{"slab_from": 1200000, "slab_to": 2400000, "fixed_amount": 60000, "rate_percent_on_excess": 17.5},
+		{"slab_from": 2400000, "slab_to": 3000000, "fixed_amount": 270000, "rate_percent_on_excess": 22.5},
+		{"slab_from": 3000000, "slab_to": 4000000, "fixed_amount": 405000, "rate_percent_on_excess": 27.5},
+		{"slab_from": 4000000, "slab_to": 6000000, "fixed_amount": 680000, "rate_percent_on_excess": 32.5},
+		{"slab_from": 6000000, "slab_to": None, "fixed_amount": 1330000, "rate_percent_on_excess": 35},
+	]
+	for ty, ef, et in [(tax_year, efrom, eto), ("2027", "2026-07-01", None)]:
+		if frappe.db.exists("Tax Year", ty) and not frappe.db.exists(
+			"Tax Rate Slab", {"taxpayer_category": "Individual - Non-Salaried", "tax_year": ty}
+		):
 			frappe.get_doc(
 				{
-					"doctype": "Company Tax Rate",
-					"company_type": company_type,
-					"tax_year": tax_year,
-					"effective_from": efrom,
-					"effective_to": eto,
-					"rate_percent": rate,
-					"section_reference": "4",
-					"remarks": UNVERIFIED,
+					"doctype": "Tax Rate Slab",
+					"taxpayer_category": "Individual - Non-Salaried",
+					"tax_year": ty,
+					"effective_from": ef,
+					"effective_to": et,
+					"section_reference": "18",
+					"remarks": SOURCED_ITO_2026 + " Table dates to Finance Act 2023, not further amended.",
+					"slabs": non_salaried_slabs,
 				}
 			).insert(ignore_permissions=True)
 
-	# Super tax (4C) - illustrative bracket structure
-	if not frappe.db.exists("Super Tax Rate", {"taxpayer_category": "All", "tax_year": tax_year}):
-		frappe.get_doc(
-			{
-				"doctype": "Super Tax Rate",
-				"applicable_section": "4C",
-				"taxpayer_category": "All",
-				"tax_year": tax_year,
-				"effective_from": efrom,
-				"effective_to": eto,
-				"remarks": UNVERIFIED,
-				"slabs": [
-					{"slab_from": 0, "slab_to": 150000000, "rate_percent": 0},
-					{"slab_from": 150000000, "slab_to": 200000000, "rate_percent": 1},
-					{"slab_from": 200000000, "slab_to": 250000000, "rate_percent": 2},
-					{"slab_from": 250000000, "slab_to": 300000000, "rate_percent": 3},
-					{"slab_from": 300000000, "slab_to": 350000000, "rate_percent": 4},
-					{"slab_from": 350000000, "slab_to": 400000000, "rate_percent": 6},
-					{"slab_from": 400000000, "slab_to": 500000000, "rate_percent": 8},
-					{"slab_from": 500000000, "slab_to": None, "rate_percent": 10},
-				],
-			}
-		).insert(ignore_permissions=True)
+	# Association of Persons (AOP) slab, TY2026 & TY2027 (Finance Act 2024
+	# table; First Schedule Part I, Division I, para (2) - its own table,
+	# separate from the non-salaried individual table above)
+	aop_slabs = [
+		{"slab_from": 0, "slab_to": 600000, "fixed_amount": 0, "rate_percent_on_excess": 0},
+		{"slab_from": 600000, "slab_to": 800000, "fixed_amount": 0, "rate_percent_on_excess": 7.5},
+		{"slab_from": 800000, "slab_to": 1200000, "fixed_amount": 15000, "rate_percent_on_excess": 15},
+		{"slab_from": 1200000, "slab_to": 2400000, "fixed_amount": 75000, "rate_percent_on_excess": 20},
+		{"slab_from": 2400000, "slab_to": 3000000, "fixed_amount": 315000, "rate_percent_on_excess": 25},
+		{"slab_from": 3000000, "slab_to": 4000000, "fixed_amount": 465000, "rate_percent_on_excess": 30},
+		{"slab_from": 4000000, "slab_to": None, "fixed_amount": 765000, "rate_percent_on_excess": 35},
+	]
+	for ty, ef, et in [(tax_year, efrom, eto), ("2027", "2026-07-01", None)]:
+		if frappe.db.exists("Tax Year", ty) and not frappe.db.exists(
+			"Tax Rate Slab", {"taxpayer_category": "Association of Persons (AOP)", "tax_year": ty}
+		):
+			frappe.get_doc(
+				{
+					"doctype": "Tax Rate Slab",
+					"taxpayer_category": "Association of Persons (AOP)",
+					"tax_year": ty,
+					"effective_from": ef,
+					"effective_to": et,
+					"section_reference": "18",
+					"remarks": SOURCED_ITO_2026 + " Table dates to Finance Act 2024, not further amended.",
+					"slabs": aop_slabs,
+				}
+			).insert(ignore_permissions=True)
+
+	# Company rates: First Schedule Division II sets a TY2025/26/27-phased
+	# banking rate (44%/43%/42%), but that table was itself later replaced by
+	# The Income Tax (Amendment) Act, 2025 (Act No. XIII of 2025) with a flat
+	# rate (visually confirmed - see EXTRACTION_PROGRESS.md). "Public Company"
+	# and "Private Company" both fall under "any other company" (29%).
+	company_remark = SOURCED_ITO_2026 + (
+		" Flat rate per The Income Tax (Amendment) Act, 2025 (Act No. XIII of 2025), "
+		"which superseded the Finance Act 2022's TY2025/26/27-phased banking rate."
+	)
+	for ty, ef, et in [(tax_year, efrom, eto), ("2027", "2026-07-01", None)]:
+		if not frappe.db.exists("Tax Year", ty):
+			continue
+		for company_type, rate in [
+			("Public Company", 29),
+			("Private Company", 29),
+			("Small Company", 20),
+			("Banking Company", 39),
+		]:
+			if not frappe.db.exists("Company Tax Rate", {"company_type": company_type, "tax_year": ty}):
+				frappe.get_doc(
+					{
+						"doctype": "Company Tax Rate",
+						"company_type": company_type,
+						"tax_year": ty,
+						"effective_from": ef,
+						"effective_to": et,
+						"rate_percent": rate,
+						"section_reference": "4",
+						"remarks": company_remark,
+					}
+				).insert(ignore_permissions=True)
+
+	# Super tax (s.4C) - First Schedule Part I, Division IIB, "for tax year
+	# 2026 and onwards" column of the Finance Act 2026 table (visually
+	# confirmed, red-highlighted = current - see EXTRACTION_PROGRESS.md).
+	# The source also carries a SEPARATE flat-10% override for specific
+	# categories (banking companies, certain Fifth Schedule Part I persons,
+	# fertilizer sellers) once they exceed Rs.150M, and a flat 8% for any
+	# other person exceeding Rs.500M NOT in those categories - that override
+	# is not modelled here (Super Tax Rate has no per-sector dimension yet),
+	# only the general bracket table below.
+	super_tax_remark = SOURCED_ITO_2026 + (
+		" General bracket table only - does not yet model the separate flat-rate "
+		"override for banking companies / Fifth Schedule Part I persons / fertilizer "
+		"sellers (10% once income exceeds Rs.150M) or other persons above Rs.500M (8%)."
+	)
+	for ty, ef, et in [(tax_year, efrom, eto), ("2027", "2026-07-01", None)]:
+		if frappe.db.exists("Tax Year", ty) and not frappe.db.exists(
+			"Super Tax Rate", {"taxpayer_category": "All", "tax_year": ty}
+		):
+			frappe.get_doc(
+				{
+					"doctype": "Super Tax Rate",
+					"applicable_section": "4C",
+					"taxpayer_category": "All",
+					"tax_year": ty,
+					"effective_from": ef,
+					"effective_to": et,
+					"remarks": super_tax_remark,
+					"slabs": [
+						{"slab_from": 0, "slab_to": 150000000, "rate_percent": 0},
+						{"slab_from": 150000000, "slab_to": 200000000, "rate_percent": 1},
+						{"slab_from": 200000000, "slab_to": 250000000, "rate_percent": 1.5},
+						{"slab_from": 250000000, "slab_to": 300000000, "rate_percent": 2.5},
+						{"slab_from": 300000000, "slab_to": 350000000, "rate_percent": 3.5},
+						{"slab_from": 350000000, "slab_to": 400000000, "rate_percent": 5.5},
+						{"slab_from": 400000000, "slab_to": 500000000, "rate_percent": 7.5},
+						{"slab_from": 500000000, "slab_to": None, "rate_percent": 10},
+					],
+				}
+			).insert(ignore_permissions=True)
 
 	# Withholding tax rates - a handful of the most common sections (illustrative)
 	wht_rows = [

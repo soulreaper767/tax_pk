@@ -38,46 +38,102 @@ not fill these in without visually checking the actual PDF pages (open
 the PDF directly and look at the real typography) or asking the user.
 
 ## Phase 1 — First Schedule, Division I-IIB (individual/AOP/company/super tax)
-Status: **partially done, stopped here**. First Schedule as a whole spans
-text lines 29404-34048 of `ito2001.txt` and is enormous (Divisions I
-through XXVII+, most of Part IV alone covering the ~27 distinct
-withholding-tax divisions) - only Divisions I-IIB were read this pass.
+Status: **Division I & II confirmed and encoded. Super tax (IIA/IIB) and
+everything from Division III onward still open.** First Schedule as a
+whole spans text lines 29404-34048 of `ito2001.txt` and is enormous
+(Divisions I through XXVII+, most of Part IV alone covering the ~27
+distinct withholding-tax divisions).
 
-### CONFIRMED (high confidence, cleanly dated, no conflicting later footnote)
-- **Individual - Salaried** (income tax manual's own threshold language:
-  salary > 75% of taxable income - confirms the app's existing
-  assumption, the "50%" figure seen at line ~29445 was itself older
-  historical footnote text, not current):
-  - TY2026 (Finance Act 2025 table, source line 29740-29768): 0-600k 0%;
-    600k-1.2M 5%; 1.2M-2.2M Rs.30,000+15%; 2.2M-3.2M Rs.180,000+25%;
-    3.2M-4.1M Rs.430,000+30%; >4.1M Rs.700,000+35%.
-  - TY2027 onwards (Finance Act 2026 table, source line 29770-29796):
+### Method note: flattened text was NOT reliable enough - visual PDF check was needed
+Plain `pdftotext` flattening lost the typographic cues (bracket nesting,
+red-highlighted current text) that make this document's amendment-diff
+format parseable. Installed `pymupdf` (`pip install pymupdf`) and
+rendered specific pages to PNG (`fitz.open(...).load_page(i).get_pixmap()`)
+to view them directly - this resolved every ambiguity below. **For any
+future page in this document, prefer this method over reading
+`ito2001.txt` for anything with multiple overlapping amendments** - use
+the .txt file to find approximate line/page locations via grep, then
+render+view the actual page(s) to confirm. The manual highlights
+currently-active text in red where it was touched by the latest Finance
+Act, which is a strong visual signal once you can see it.
+
+Rendered pages live in `backend/.scratch/pages/p<N>.png` (gitignored,
+local only, regenerate on demand - see the script pattern above).
+
+### CONFIRMED (visually verified against the actual PDF pages)
+- **Individual - Salaried** (First Schedule Part I, Division I, para (2)
+  - salary > 75% of taxable income, confirmed correct; the "50%" figure
+  seen in early scans was itself old historical footnote text, not
+  current) - pages 507-508 (PDF index 526-527):
+  - TY2026 (Finance Act 2025 table): 0-600k 0%; 600k-1.2M 5%; 1.2M-2.2M
+    Rs.30,000+15%; 2.2M-3.2M Rs.180,000+25%; 3.2M-4.1M Rs.430,000+30%;
+    >4.1M Rs.700,000+35%.
+  - TY2027 onwards (Finance Act 2026 table, shown in red = current):
     0-600k 0%; 600k-1.2M 1%; 1.2M-2.2M Rs.6,000+11%; 2.2M-3.2M
     Rs.116,000+23%; 3.2M-4.1M Rs.346,000+30%; >4.1M Rs.616,000+35%.
-  - **These exact figures were already seeded in `setup/install.py` under
-    "TY2026"** - they are correct numbers but WRONG YEAR. They belong to
-    TY2027, not TY2026. TY2026 should carry the FA2025 table above
-    instead. **Not yet fixed in code - do this first in Phase 1
-    continuation.**
+  - **Encoded correctly in `setup/install.py`** (both TY2026 and TY2027
+    records).
+- **Individual - Non-Salaried** (para (1), "subject to clause (2)" -
+  AOP is explicitly carved OUT of this paragraph, it is NOT the same
+  table as AOP) - page 505 (PDF index 523), Finance Act 2023 table, not
+  further amended: 0-600k 0%; 600k-800k 5%; 800k-1.2M Rs.10,000+12.5%;
+  1.2M-2.4M Rs.60,000+17.5%; 2.4M-3M Rs.270,000+22.5%; 3M-4M
+  Rs.405,000+27.5%; 4M-6M Rs.680,000+32.5%; >6M Rs.1,330,000+35%.
+  **Encoded correctly** (TY2026 and TY2027, identical - unchanged since
+  FA2023).
+- **Association of Persons (AOP)** (para (2), its own separate table -
+  an earlier extraction pass incorrectly conflated this with "Individual
+  - Non-Salaried"; they are different tables) - pages 505-506 (PDF index
+  523-524), Finance Act 2024 table, not further amended: 0-600k 0%;
+  600k-800k 7.5%; 800k-1.2M Rs.15,000+15%; 1.2M-2.4M Rs.75,000+20%;
+  2.4M-3M Rs.315,000+25%; 3M-4M Rs.465,000+30%; >4M Rs.765,000+35%. Note:
+  professional-firm AOPs prohibited from incorporating get a reduced top
+  rate (40% instead of 45%) under the *previous* (FA2023) version of this
+  table - not yet modelled as an exception, flagged for a future pass.
+  **Encoded correctly** (TY2026 and TY2027, identical - unchanged since
+  FA2024).
+- **Company tax rates** (Division II) - pages 510-511 (PDF index
+  528-529): Division II's own table (introduced by Finance Act 2022) set
+  a TY2025/26/27-*phased* banking rate (44%/43%/42%), Small Company 20%,
+  Any other company 29% - but that specific table was itself later
+  replaced by **The Income Tax (Amendment) Act, 2025 (Act No. XIII of
+  2025)** with a flat, non-phased rate: Banking 39%, Small 20%, Any other
+  29%. This matches what was already seeded from memory in Milestone 2 -
+  **confirmed correct, no number change needed**, only upgraded the
+  remarks from UNVERIFIED to a proper citation and added TY2027 records.
+  "Public Company" and "Private Company" both fall under "any other
+  company" (29%) - the doctype's split between them is presentational,
+  the source doesn't distinguish them.
 
-### UNRESOLVED / needs visual PDF check before encoding
-- **Individual - Non-Salaried vs Association of Persons**: the source
-  text around lines 29470-29600 has (at least) two candidate tables and
-  it's not yet cleanly established which is "individual non-salaried
-  current", which is "AOP current", and which are historical. Needs a
-  re-read with the ambiguity above in mind, or a visual check.
-- **Company tax rates (Division II, ~line 29935-30037)**: found a table
-  with columns for TY2025/TY2026/TY2027-onwards showing Banking Company
-  at 44%/43%/42%, Small Company 20%, Any other company 29% - but ALSO
-  found (line 30023) a table explicitly labeled as superseded by "The
-  Income Tax (Amendment) Act, 2025 (Act No. XIII of 2025)" showing
-  Banking 39%, Small 20%, Any other 29%. Can't determine from flattened
-  text which one is actually in force as of 30 June 2026 - the amendment
-  act might have come AFTER and reverted the Finance-Act-2022 forward
-  schedule, or the reverse. **Needs visual confirmation.**
-- **Super Tax (Division IIA/IIB, line ~30040-30268)**: skimmed only,
-  table structure garbled by column extraction (banking vs non-banking
-  rows, TY2018-2022+ columns). Not yet reliably parsed.
+- **Super Tax (s.4C, Division IIB)** - pages 512-514 (PDF index 530-532):
+  Division IIA (banking-company-only super tax, TY2018-2022) is fully
+  closed/historical (`]]` closing bracket, page 512) - not current, not
+  encoded. Division IIB "Super Tax on high earning persons" (s.4C) is the
+  regime that matters now - Finance Act 2026 table (red = current),
+  "for tax year 2026 and onwards" column: <=150M 0%; 150-200M 1%;
+  200-250M 1.5%; 250-300M 2.5%; 300-350M 3.5%; 350-400M 5.5%; 400-500M
+  7.5%; >500M 10%. **Encoded correctly** (TY2026 and TY2027, identical -
+  the table's own column header already says "and onwards", not
+  inferred). Note: the source ALSO has a separate flat-rate override
+  table for banking companies / certain Fifth Schedule Part I persons /
+  fertilizer sellers (flat 10% once income exceeds Rs.150M) and any other
+  person exceeding Rs.500M (flat 8%) - **not modelled**, since Super Tax
+  Rate has no per-sector dimension yet. Flagged in the seed remarks.
+
+### Still open
+- **Division III onward (source line ~30268-34048)**: this is where
+  almost all of Chapter X's withholding-tax rates live (sections
+  148-236, dividends, profit on debt, contracts, imports/exports,
+  property, prizes, brokerage, electricity, telephone, cash withdrawal,
+  vehicles, etc. across ~25 more Divisions). Not started. Given the
+  pattern established above (flattened text alone is unreliable for
+  anything with multiple overlapping amendments - render pages to PNG
+  and view them directly), budget this as several more focused passes
+  rather than one sitting - prioritize the sections the app already has
+  placeholder Withholding Tax Rate rows for first (149 salary, 151
+  profit on debt, 153 goods/services/contracts, 155 rent, 156 prizes,
+  236C/236K property) since those are the ones currently showing
+  UNVERIFIED figures.
 
 ### Not yet read at all
 - Rest of First Schedule: Division III onwards through Division XXVII+
