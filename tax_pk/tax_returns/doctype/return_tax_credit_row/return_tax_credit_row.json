@@ -1,0 +1,22 @@
+{
+ "actions": [],
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": ["credit_rule", "credit_name", "amount_claimed"],
+ "fields": [
+  {"fieldname": "credit_rule", "fieldtype": "Link", "label": "Tax Credit Rule", "options": "Tax Credit Rule", "in_list_view": 1},
+  {"fieldname": "credit_name", "fieldtype": "Data", "label": "Credit Name", "fetch_from": "credit_rule.credit_name", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "amount_claimed", "fieldtype": "Currency", "label": "Amount Claimed", "in_list_view": 1}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Returns",
+ "name": "Return Tax Credit Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "credit_name",
+ "sort_order": "ASC"
+}

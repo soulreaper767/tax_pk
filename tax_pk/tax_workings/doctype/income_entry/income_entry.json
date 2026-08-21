@@ -1,0 +1,48 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "taxpayer", "tax_year", "title", "column_break_1", "head_of_income", "income_type", "transaction_date",
+  "section_break_1", "gross_amount", "exempt_amount", "taxable_amount", "column_break_2",
+  "applicable_section", "resolved_provision",
+  "section_break_2", "description", "remarks"
+ ],
+ "fields": [
+  {"fieldname": "taxpayer", "fieldtype": "Link", "label": "Taxpayer", "options": "Taxpayer", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "tax_year", "fieldtype": "Link", "label": "Tax Year", "options": "Tax Year", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "title", "fieldtype": "Data", "label": "Title", "read_only": 1, "hidden": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "head_of_income", "fieldtype": "Select", "label": "Head of Income", "options": "Salary\nIncome from Property\nIncome from Business\nCapital Gains\nIncome from Other Sources", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "income_type", "fieldtype": "Data", "label": "Income Type", "description": "e.g. Basic Salary, Rental Income, Trading Sales, Sale of Securities, Profit on Debt", "in_list_view": 1},
+  {"fieldname": "transaction_date", "fieldtype": "Date", "label": "Transaction Date", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "section_break_1", "fieldtype": "Section Break", "label": "Amounts"},
+  {"fieldname": "gross_amount", "fieldtype": "Currency", "label": "Gross Amount", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "exempt_amount", "fieldtype": "Currency", "label": "Exempt Amount", "default": "0"},
+  {"fieldname": "taxable_amount", "fieldtype": "Currency", "label": "Taxable Amount", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "column_break_2", "fieldtype": "Column Break"},
+  {"fieldname": "applicable_section", "fieldtype": "Link", "label": "Applicable Section", "options": "Income Tax Section"},
+  {"fieldname": "resolved_provision", "fieldtype": "Link", "label": "Resolved Provision (as of Transaction Date)", "options": "Section Provision Version", "read_only": 1},
+  {"fieldname": "section_break_2", "fieldtype": "Section Break", "label": "Notes"},
+  {"fieldname": "description", "fieldtype": "Small Text", "label": "Description"},
+  {"fieldname": "remarks", "fieldtype": "Small Text", "label": "Remarks"}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Workings",
+ "name": "Income Entry",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Consultant", "read": 1, "write": 1, "create": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1}
+ ],
+ "sort_field": "transaction_date",
+ "sort_order": "DESC",
+ "title_field": "title",
+ "track_changes": 1
+}

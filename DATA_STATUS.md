@@ -43,7 +43,39 @@ training cutoff.
 - TY2019-TY2025 and TY2027 — none of the above rate doctypes populated at
   all for these years (only TY2026 has the small worked example)
 
-## Explicitly out of scope for this milestone (see project plan)
-Transactions/workings, Income Tax Return / Wealth Statement / Withholding
-Statement doctypes, reports/print formats/dashboards beyond the workspace,
-and the remaining ~200 Income Tax Sections.
+## Milestone 2 (Tax Workings, Returns & Statements, Reports/Dashboards)
+Structure and computation logic are now fully built (Income Entry, Expense
+Entry, Withholding Tax Deduction, Asset/Liability Register, Advance Tax
+Payment, Income Tax Return, Wealth Statement, Withholding Statement, plus
+`tax_pk/tax_computation.py`, 4 reports, a dashboard, 2 print formats, and a
+review workflow on Income Tax Return). No new rate data was added — this
+milestone is pure functionality per the user's instruction ("build the full
+functions and modules first, then I will give you the latest rates").
+
+Known gaps in the computation engine, to be aware of before relying on a
+computed return:
+- `compute_minimum_tax()` looks for a Withholding Tax Rate record filed
+  under section "113" as a stand-in for a proper turnover-based minimum tax
+  table — **no such record is seeded**, so minimum tax currently always
+  computes as 0 / "not found" until one is added.
+- `compute_super_tax()` and `compute_tax_liability()` will likewise return
+  0 with a "no rate found" note for any tax year/category that has no
+  matching Tax Rate Slab / Company Tax Rate / Super Tax Rate record — only
+  the small TY2026 worked example from Milestone 1 currently resolves.
+- Total taxable income is computed as the sum of **all** heads under the
+  normal tax regime — the engine does not yet auto-detect and exclude
+  income that is actually subject to a separate final-tax regime (e.g.
+  certain capital gains, prizes, dividends already fully discharged via
+  withholding). Flag such cases manually in the Return's Remarks field.
+- Statutory Due Date has no seeded records for any tax year (filing
+  deadlines are exactly the kind of figure the user will supply, since FBR
+  routinely extends them by SRO/circular) — Filing Due Date Tracker will
+  show blank due dates until these are added.
+- Tax Credit Rule availability is listed automatically on Compute, but the
+  actual claimable amount per credit still requires manual entry by the
+  consultant — the engine does not compute donation/investment caps.
+
+## Explicitly out of scope still
+Compliance calendar / FBR notice tracker / appeal case tracker, any
+FBR/IRIS API integration (ATL live lookup, e-filing), and the remaining
+~195 Income Tax Sections not yet in the starter set.

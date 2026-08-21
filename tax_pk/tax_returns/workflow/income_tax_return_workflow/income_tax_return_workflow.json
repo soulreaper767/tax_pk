@@ -1,0 +1,23 @@
+{
+ "doctype": "Workflow",
+ "document_type": "Income Tax Return",
+ "is_active": 1,
+ "name": "Income Tax Return Workflow",
+ "override_status": 0,
+ "send_email_alert": 0,
+ "workflow_name": "Income Tax Return Workflow",
+ "workflow_state_field": "filing_status",
+ "states": [
+  {"state": "Draft", "doc_status": "0", "allow_edit": "Tax Consultant"},
+  {"state": "Under Review", "doc_status": "0", "allow_edit": "Tax Manager"},
+  {"state": "Filed", "doc_status": "0", "allow_edit": "Tax Manager"},
+  {"state": "Revised", "doc_status": "0", "allow_edit": "Tax Consultant"}
+ ],
+ "transitions": [
+  {"state": "Draft", "action": "Submit for Review", "next_state": "Under Review", "allowed": "Tax Consultant"},
+  {"state": "Under Review", "action": "Send Back", "next_state": "Draft", "allowed": "Tax Manager"},
+  {"state": "Under Review", "action": "Mark as Filed", "next_state": "Filed", "allowed": "Tax Manager"},
+  {"state": "Filed", "action": "Revise", "next_state": "Revised", "allowed": "Tax Manager"},
+  {"state": "Revised", "action": "Submit for Review", "next_state": "Under Review", "allowed": "Tax Consultant"}
+ ]
+}

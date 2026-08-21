@@ -1,0 +1,23 @@
+{
+ "align_labels_right": 0,
+ "css": ".ws-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; } .ws-table td, .ws-table th { border: 1px solid #ccc; padding: 4px 8px; font-size: 11px; } .ws-title { font-size: 16px; font-weight: bold; margin-bottom: 4px; } .ws-total { font-weight: bold; }",
+ "disabled": 0,
+ "doc_type": "Wealth Statement",
+ "docstatus": 0,
+ "doctype": "Print Format",
+ "font_size": 11,
+ "html": "<div class=\"ws-title\">Wealth Statement - {{ doc.taxpayer }} - Tax Year {{ doc.tax_year }}</div>\n\n<div class=\"ws-title\">Assets</div>\n<table class=\"ws-table\">\n <tr><th>Type</th><th>Description</th><th>Value</th></tr>\n {% for row in doc.assets %}\n <tr><td>{{ row.asset_type }}</td><td>{{ row.description or \"\" }}</td><td>{{ \"{:,.0f}\".format(row.value or 0) }}</td></tr>\n {% endfor %}\n <tr class=\"ws-total\"><td colspan=\"2\">Total Assets</td><td>{{ \"{:,.0f}\".format(doc.total_assets or 0) }}</td></tr>\n</table>\n\n<div class=\"ws-title\">Liabilities</div>\n<table class=\"ws-table\">\n <tr><th>Type</th><th>Description</th><th>Amount</th></tr>\n {% for row in doc.liabilities %}\n <tr><td>{{ row.liability_type }}</td><td>{{ row.description or \"\" }}</td><td>{{ \"{:,.0f}\".format(row.amount or 0) }}</td></tr>\n {% endfor %}\n <tr class=\"ws-total\"><td colspan=\"2\">Total Liabilities</td><td>{{ \"{:,.0f}\".format(doc.total_liabilities or 0) }}</td></tr>\n</table>\n\n<table class=\"ws-table\">\n <tr class=\"ws-total\"><td>Net Worth (This Tax Year)</td><td>{{ \"{:,.0f}\".format(doc.net_worth_this_year or 0) }}</td></tr>\n <tr><td>Net Worth (Last Tax Year)</td><td>{{ \"{:,.0f}\".format(doc.net_worth_last_year or 0) }}</td></tr>\n</table>\n\n<div class=\"ws-title\">Wealth Reconciliation</div>\n<table class=\"ws-table\">\n <tr><th>Particular</th><th>Amount</th></tr>\n {% for row in doc.reconciliation %}\n <tr><td>{{ row.particular }}</td><td>{{ \"{:,.0f}\".format(row.amount or 0) }}</td></tr>\n {% endfor %}\n</table>\n\n{% if doc.remarks %}<div class=\"ws-title\">Remarks</div><div>{{ doc.remarks }}</div>{% endif %}\n",
+ "line_breaks": 0,
+ "margin_bottom": 15.0,
+ "margin_left": 15.0,
+ "margin_right": 15.0,
+ "margin_top": 15.0,
+ "module": "Tax Returns",
+ "name": "Wealth Statement - Standard",
+ "page_number": "Hide",
+ "print_format_builder": 0,
+ "print_format_type": "Jinja",
+ "raw_printing": 0,
+ "show_section_headings": 0,
+ "standard": "Yes"
+}

@@ -1,0 +1,46 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "taxpayer", "tax_year", "title", "column_break_1", "head_of_income", "expense_type", "transaction_date",
+  "section_break_1", "amount", "is_admissible", "disallowance_reason", "column_break_2", "applicable_section",
+  "section_break_2", "description", "remarks"
+ ],
+ "fields": [
+  {"fieldname": "taxpayer", "fieldtype": "Link", "label": "Taxpayer", "options": "Taxpayer", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "tax_year", "fieldtype": "Link", "label": "Tax Year", "options": "Tax Year", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "title", "fieldtype": "Data", "label": "Title", "read_only": 1, "hidden": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "head_of_income", "fieldtype": "Select", "label": "Head of Income", "options": "Income from Property\nIncome from Business", "reqd": 1, "in_list_view": 1, "description": "Only Property and Business income allow deduction of admissible expenses against gross receipts (s.15A/s.20-21)."},
+  {"fieldname": "expense_type", "fieldtype": "Data", "label": "Expense Type", "description": "e.g. Repair Allowance, Property Tax, Salaries, Rent, Utilities, Depreciation", "in_list_view": 1},
+  {"fieldname": "transaction_date", "fieldtype": "Date", "label": "Transaction Date", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "section_break_1", "fieldtype": "Section Break", "label": "Amount & Admissibility"},
+  {"fieldname": "amount", "fieldtype": "Currency", "label": "Amount", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "is_admissible", "fieldtype": "Check", "label": "Admissible Deduction", "default": "1", "in_list_view": 1},
+  {"fieldname": "disallowance_reason", "fieldtype": "Data", "label": "Disallowance Reason", "depends_on": "eval:!doc.is_admissible"},
+  {"fieldname": "column_break_2", "fieldtype": "Column Break"},
+  {"fieldname": "applicable_section", "fieldtype": "Link", "label": "Applicable Section", "options": "Income Tax Section"},
+  {"fieldname": "section_break_2", "fieldtype": "Section Break", "label": "Notes"},
+  {"fieldname": "description", "fieldtype": "Small Text", "label": "Description"},
+  {"fieldname": "remarks", "fieldtype": "Small Text", "label": "Remarks"}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Workings",
+ "name": "Expense Entry",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Consultant", "read": 1, "write": 1, "create": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1}
+ ],
+ "sort_field": "transaction_date",
+ "sort_order": "DESC",
+ "title_field": "title",
+ "track_changes": 1
+}

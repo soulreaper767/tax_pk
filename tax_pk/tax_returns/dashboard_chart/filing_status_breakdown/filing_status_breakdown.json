@@ -1,0 +1,15 @@
+{
+ "doctype": "Dashboard Chart",
+ "name": "Filing Status Breakdown",
+ "chart_name": "Filing Status Breakdown",
+ "chart_type": "Group By",
+ "document_type": "Income Tax Return",
+ "group_by_type": "Count",
+ "group_by_based_on": "filing_status",
+ "type": "Bar",
+ "is_public": 1,
+ "timespan": "Last Year",
+ "time_interval": "Monthly",
+ "based_on": "modified",
+ "module": "Tax Returns"
+}

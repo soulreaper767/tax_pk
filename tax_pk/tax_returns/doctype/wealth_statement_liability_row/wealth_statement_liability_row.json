@@ -1,0 +1,23 @@
+{
+ "actions": [],
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": ["liability_register_ref", "liability_type", "description", "amount"],
+ "fields": [
+  {"fieldname": "liability_register_ref", "fieldtype": "Link", "label": "Liability Register", "options": "Liability Register"},
+  {"fieldname": "liability_type", "fieldtype": "Data", "label": "Liability Type", "in_list_view": 1},
+  {"fieldname": "description", "fieldtype": "Data", "label": "Description", "in_list_view": 1},
+  {"fieldname": "amount", "fieldtype": "Currency", "label": "Amount", "in_list_view": 1}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Returns",
+ "name": "Wealth Statement Liability Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "liability_type",
+ "sort_order": "ASC"
+}

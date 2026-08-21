@@ -1,0 +1,14 @@
+{
+ "doctype": "Number Card",
+ "name": "Returns In Progress",
+ "label": "Returns In Progress (Draft / Under Review)",
+ "document_type": "Income Tax Return",
+ "type": "Document Type",
+ "function": "Count",
+ "filters_json": "[[\"Income Tax Return\",\"filing_status\",\"in\",[\"Draft\",\"Under Review\"]]]",
+ "is_public": 1,
+ "show_percentage_stats": 0,
+ "stats_time_interval": "Daily",
+ "color": "#FFA00A",
+ "module": "Tax Returns"
+}

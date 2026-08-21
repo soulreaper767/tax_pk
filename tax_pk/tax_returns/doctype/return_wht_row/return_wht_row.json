@@ -1,0 +1,22 @@
+{
+ "actions": [],
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": ["tax_treatment", "total_gross", "total_tax_deducted"],
+ "fields": [
+  {"fieldname": "tax_treatment", "fieldtype": "Data", "label": "Tax Treatment", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "total_gross", "fieldtype": "Currency", "label": "Total Gross", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "total_tax_deducted", "fieldtype": "Currency", "label": "Total Tax Deducted", "read_only": 1, "in_list_view": 1}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Returns",
+ "name": "Return WHT Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "tax_treatment",
+ "sort_order": "ASC"
+}

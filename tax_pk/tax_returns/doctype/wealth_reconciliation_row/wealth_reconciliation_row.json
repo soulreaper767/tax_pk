@@ -1,0 +1,21 @@
+{
+ "actions": [],
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": ["particular", "amount"],
+ "fields": [
+  {"fieldname": "particular", "fieldtype": "Data", "label": "Particular", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "amount", "fieldtype": "Currency", "label": "Amount", "read_only": 1, "in_list_view": 1}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Returns",
+ "name": "Wealth Reconciliation Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "particular",
+ "sort_order": "ASC"
+}

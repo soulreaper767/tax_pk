@@ -1,0 +1,30 @@
+{
+ "actions": [],
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": [
+  "recipient_name", "recipient_ntn_cnic", "section", "payment_nature", "column_break_1", "filer_status",
+  "gross_amount", "tax_deducted"
+ ],
+ "fields": [
+  {"fieldname": "recipient_name", "fieldtype": "Data", "label": "Recipient Name", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "recipient_ntn_cnic", "fieldtype": "Data", "label": "Recipient NTN/CNIC", "in_list_view": 1},
+  {"fieldname": "section", "fieldtype": "Link", "label": "Section", "options": "Income Tax Section", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "payment_nature", "fieldtype": "Data", "label": "Nature of Payment", "in_list_view": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "filer_status", "fieldtype": "Select", "label": "Filer Status", "options": "Filer\nNon-Filer\nLate Filer", "in_list_view": 1},
+  {"fieldname": "gross_amount", "fieldtype": "Currency", "label": "Gross Amount", "in_list_view": 1},
+  {"fieldname": "tax_deducted", "fieldtype": "Currency", "label": "Tax Deducted", "in_list_view": 1}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Returns",
+ "name": "Withholding Statement Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "recipient_name",
+ "sort_order": "ASC"
+}

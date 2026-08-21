@@ -4,10 +4,11 @@ A Frappe v16 app for tax consultants managing clients' Pakistani income tax
 affairs: client profiling, a date-versioned Income Tax Ordinance 2001
 law/rate engine, and (in later milestones) workings, statements and returns.
 
-This is the **foundation build** — see `DATA_STATUS.md` for exactly what is
-seeded vs. still pending, and the plan history in this repo's commits for the
-phased roadmap (transactions/workings, returns/statements, reports, full
-9-year data population are deliberately not built yet).
+See `DATA_STATUS.md` for exactly what is seeded vs. still pending. As of
+Milestone 2, the app's structure and computation logic are functionally
+complete end to end (client intake -> workings -> return/wealth statement
+computation -> reports/dashboard); what remains is populating accurate rate
+data, which the user is supplying separately.
 
 ## Install (on your bench)
 
@@ -25,8 +26,8 @@ Sectors, and a small illustrative TY2026 rate/slab/withholding example.
 ## What to check after install
 
 1. The **Tax Practice** workspace appears in the sidebar with shortcuts to
-   Taxpayer, Tax Year, Income Tax Section, Withholding Tax Rate and Finance
-   Act.
+   Taxpayer, Income Tax Return, Wealth Statement, Tax Year, Income Tax
+   Section, Withholding Tax Rate, Finance Act, and the Practice Dashboard.
 2. `bench --site <site> console`, then:
    ```python
    from tax_pk.law_engine import get_wht_rate
@@ -34,11 +35,15 @@ Sectors, and a small illustrative TY2026 rate/slab/withholding example.
    ```
    should return the seeded TY2026 rate record for section 153 (Goods,
    Filer) — confirming the as-of-date resolver works end to end.
-3. **Every seeded rate figure (slabs, company rate, super tax, withholding
-   rates) is marked `UNVERIFIED` in its Remarks field.** These are a
-   structural proof-of-concept, not confirmed law — a Tax Manager must
-   verify each one against the actual Finance Act / SRO text (or supply the
-   correct figures) before any client-facing use.
+3. Create a Taxpayer, an Income Entry or two against it for TY2026, then a
+   Taxpayer Questionnaire Response (Resolve Applicable Provisions) and an
+   Income Tax Return (Compute Return) — confirms the workings-to-return
+   pipeline runs without error even before real rate data is loaded.
+4. **Every seeded rate figure (slabs, company rate, super tax, withholding
+   rates) is marked `UNVERIFIED` in its Remarks field**, and several
+   computations (minimum tax, final-tax-regime segregation) are documented
+   simplifications — see `DATA_STATUS.md` before relying on a computed
+   number for a real client.
 
 ## Architecture
 
@@ -47,11 +52,15 @@ exemption...) is a record with `effective_from` / `effective_to`. A single
 helper, `tax_pk.law_engine.get_effective_record(doctype, filters, as_of_date)`,
 resolves "what applied on date X" for any of them — so a transaction dated
 any day between 1 Jul 2018 and 30 Jun 2027 gets the treatment that actually
-applied that day, not whatever is currently in force.
+applied that day, not whatever is currently in force. `tax_pk.tax_computation`
+holds the actual arithmetic (slab application, income aggregation, super/
+minimum tax) built on top of that resolver, kept separate from doctype
+controllers.
 
 Modules:
 - **Tax Law Library** — Tax Year, Income Tax Section, Section Provision
-  Version, Finance Act, SRO, Circular, Case Law Reference, Tax Schedule
+  Version, Finance Act, SRO, Circular, Case Law Reference, Tax Schedule,
+  plus the **Law Explorer** report
 - **Tax Rates And Withholding** — Tax Rate Slab, Company Tax Rate, Super Tax
   Rate, Withholding Tax Rate, Tax Credit Rule, Exemption Rule, Penalty Rule,
   Default Surcharge Rate, Depreciation Rate, Property Valuation Table,
@@ -61,3 +70,13 @@ Modules:
   s.2(41)), Taxpayer Questionnaire Template/Response (per-tax-year intake
   that resolves which sections apply to a given client), Industry Sector,
   Engagement
+- **Tax Workings** — Income Entry, Expense Entry, Withholding Tax Deduction,
+  Asset Register, Liability Register, Advance Tax Payment (s.147): the
+  per-client, per-tax-year transactional records that feed a return
+- **Tax Returns** — Income Tax Return (with a Compute Return engine and a
+  Draft -> Under Review -> Filed -> Revised review workflow), Wealth
+  Statement (with s.111 unexplained-income reconciliation), Withholding
+  Statement (s.165/165A, for clients who are themselves withholding
+  agents), plus the Tax Computation Summary / WHT Reconciliation / Filing
+  Due Date Tracker reports, a practice Dashboard, and print formats for
+  the Return and Wealth Statement

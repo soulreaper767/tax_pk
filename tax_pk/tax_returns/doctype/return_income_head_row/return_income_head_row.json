@@ -1,0 +1,24 @@
+{
+ "actions": [],
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": ["head_of_income", "gross_amount", "exempt_amount", "expense_amount", "taxable_amount"],
+ "fields": [
+  {"fieldname": "head_of_income", "fieldtype": "Data", "label": "Head of Income", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "gross_amount", "fieldtype": "Currency", "label": "Gross Amount", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "exempt_amount", "fieldtype": "Currency", "label": "Exempt Amount", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "expense_amount", "fieldtype": "Currency", "label": "Admissible Expenses", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "taxable_amount", "fieldtype": "Currency", "label": "Taxable Amount", "read_only": 1, "in_list_view": 1}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Returns",
+ "name": "Return Income Head Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "head_of_income",
+ "sort_order": "ASC"
+}

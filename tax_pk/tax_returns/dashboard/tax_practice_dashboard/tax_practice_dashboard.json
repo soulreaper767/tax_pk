@@ -1,0 +1,16 @@
+{
+ "doctype": "Dashboard",
+ "name": "Tax Practice Dashboard",
+ "dashboard_name": "Tax Practice Dashboard",
+ "is_default": 0,
+ "module": "Tax Returns",
+ "charts": [
+  {"chart": "Filing Status Breakdown", "width": "Full"}
+ ],
+ "cards": [
+  {"card": "Active Clients"},
+  {"card": "Returns Filed"},
+  {"card": "Returns In Progress"},
+  {"card": "Total Tax Computed"}
+ ]
+}

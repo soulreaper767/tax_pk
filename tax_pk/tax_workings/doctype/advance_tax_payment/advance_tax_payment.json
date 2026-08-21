@@ -1,0 +1,43 @@
+{
+ "actions": [],
+ "autoname": "format:ATP-{taxpayer}-{tax_year}-{quarter}",
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "taxpayer", "tax_year", "quarter", "column_break_1", "due_date", "payment_date",
+  "section_break_1", "estimated_taxable_income", "tax_liability_estimate", "advance_tax_payable", "column_break_2",
+  "amount_paid", "cpr_number", "remarks"
+ ],
+ "fields": [
+  {"fieldname": "taxpayer", "fieldtype": "Link", "label": "Taxpayer", "options": "Taxpayer", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "tax_year", "fieldtype": "Link", "label": "Tax Year", "options": "Tax Year", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "quarter", "fieldtype": "Select", "label": "Quarter", "options": "Q1\nQ2\nQ3\nQ4", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "due_date", "fieldtype": "Date", "label": "Due Date (s.147)", "in_list_view": 1},
+  {"fieldname": "payment_date", "fieldtype": "Date", "label": "Payment Date", "in_list_view": 1},
+  {"fieldname": "section_break_1", "fieldtype": "Section Break", "label": "Computation"},
+  {"fieldname": "estimated_taxable_income", "fieldtype": "Currency", "label": "Estimated Taxable Income (Annualized)"},
+  {"fieldname": "tax_liability_estimate", "fieldtype": "Currency", "label": "Estimated Tax Liability"},
+  {"fieldname": "advance_tax_payable", "fieldtype": "Currency", "label": "Advance Tax Payable This Quarter", "in_list_view": 1},
+  {"fieldname": "column_break_2", "fieldtype": "Column Break"},
+  {"fieldname": "amount_paid", "fieldtype": "Currency", "label": "Amount Paid", "in_list_view": 1},
+  {"fieldname": "cpr_number", "fieldtype": "Data", "label": "CPR Number"},
+  {"fieldname": "remarks", "fieldtype": "Small Text", "label": "Remarks"}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Workings",
+ "name": "Advance Tax Payment",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
+  {"role": "Tax Consultant", "read": 1, "write": 1, "create": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1}
+ ],
+ "sort_field": "due_date",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

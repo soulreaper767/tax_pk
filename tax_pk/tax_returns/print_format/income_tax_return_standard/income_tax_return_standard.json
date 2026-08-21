@@ -1,0 +1,23 @@
+{
+ "align_labels_right": 0,
+ "css": ".itr-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; } .itr-table td, .itr-table th { border: 1px solid #ccc; padding: 4px 8px; font-size: 11px; } .itr-title { font-size: 16px; font-weight: bold; margin-bottom: 4px; } .itr-total { font-weight: bold; }",
+ "disabled": 0,
+ "doc_type": "Income Tax Return",
+ "docstatus": 0,
+ "doctype": "Print Format",
+ "font_size": 11,
+ "html": "<div class=\"itr-title\">Income Tax Return - {{ doc.taxpayer }} - Tax Year {{ doc.tax_year }}</div>\n<table class=\"itr-table\">\n <tr><td><b>Taxpayer</b></td><td>{{ doc.taxpayer }}</td><td><b>Residential Status</b></td><td>{{ doc.residential_status or \"-\" }}</td></tr>\n <tr><td><b>Tax Year</b></td><td>{{ doc.tax_year }}</td><td><b>Return Type</b></td><td>{{ doc.return_type }}</td></tr>\n <tr><td><b>Filing Status</b></td><td>{{ doc.filing_status }}</td><td><b>Filing Date</b></td><td>{{ doc.filing_date or \"-\" }}</td></tr>\n</table>\n\n<div class=\"itr-title\">Income Summary</div>\n<table class=\"itr-table\">\n <tr><th>Head of Income</th><th>Gross</th><th>Exempt</th><th>Expenses</th><th>Taxable</th></tr>\n {% for row in doc.income_summary %}\n <tr><td>{{ row.head_of_income }}</td><td>{{ \"{:,.0f}\".format(row.gross_amount or 0) }}</td><td>{{ \"{:,.0f}\".format(row.exempt_amount or 0) }}</td><td>{{ \"{:,.0f}\".format(row.expense_amount or 0) }}</td><td>{{ \"{:,.0f}\".format(row.taxable_amount or 0) }}</td></tr>\n {% endfor %}\n <tr class=\"itr-total\"><td colspan=\"4\">Total Taxable Income</td><td>{{ \"{:,.0f}\".format(doc.total_taxable_income or 0) }}</td></tr>\n</table>\n\n<div class=\"itr-title\">Tax Computation</div>\n<table class=\"itr-table\">\n <tr><td>Tax on Taxable Income (Normal Rates)</td><td>{{ \"{:,.0f}\".format(doc.tax_on_taxable_income or 0) }}</td><td colspan=\"2\">{{ doc.tax_basis_note or \"\" }}</td></tr>\n <tr><td>Minimum Tax (s.113)</td><td>{{ \"{:,.0f}\".format(doc.minimum_tax_amount or 0) }}</td><td colspan=\"2\">{{ doc.minimum_tax_basis_note or \"\" }}</td></tr>\n <tr class=\"itr-total\"><td>Applicable Tax (Higher of Above)</td><td>{{ \"{:,.0f}\".format(doc.applicable_tax_amount or 0) }}</td><td colspan=\"2\"></td></tr>\n <tr><td>Super Tax (s.4B/4C)</td><td>{{ \"{:,.0f}\".format(doc.super_tax_amount or 0) }}</td><td colspan=\"2\">{{ doc.super_tax_basis_note or \"\" }}</td></tr>\n</table>\n\n<div class=\"itr-title\">Tax Credits</div>\n<table class=\"itr-table\">\n <tr><th>Credit</th><th>Amount Claimed</th></tr>\n {% for row in doc.tax_credits %}\n <tr><td>{{ row.credit_name }}</td><td>{{ \"{:,.0f}\".format(row.amount_claimed or 0) }}</td></tr>\n {% endfor %}\n <tr class=\"itr-total\"><td>Total Tax Credits</td><td>{{ \"{:,.0f}\".format(doc.total_tax_credits or 0) }}</td></tr>\n</table>\n\n<div class=\"itr-title\">Withholding &amp; Advance Tax</div>\n<table class=\"itr-table\">\n <tr><th>Treatment</th><th>Gross</th><th>Tax Deducted</th></tr>\n {% for row in doc.wht_summary %}\n <tr><td>{{ row.tax_treatment }}</td><td>{{ \"{:,.0f}\".format(row.total_gross or 0) }}</td><td>{{ \"{:,.0f}\".format(row.total_tax_deducted or 0) }}</td></tr>\n {% endfor %}\n <tr><td colspan=\"2\">Advance Tax Paid (s.147)</td><td>{{ \"{:,.0f}\".format(doc.advance_tax_paid or 0) }}</td></tr>\n</table>\n\n<table class=\"itr-table\">\n <tr class=\"itr-total\"><td>Net Tax Payable / (Refundable)</td><td>{{ \"{:,.0f}\".format(doc.net_tax_payable_or_refundable or 0) }}</td></tr>\n</table>\n\n{% if doc.remarks %}<div class=\"itr-title\">Remarks</div><div>{{ doc.remarks }}</div>{% endif %}\n",
+ "line_breaks": 0,
+ "margin_bottom": 15.0,
+ "margin_left": 15.0,
+ "margin_right": 15.0,
+ "margin_top": 15.0,
+ "module": "Tax Returns",
+ "name": "Income Tax Return - Standard",
+ "page_number": "Hide",
+ "print_format_builder": 0,
+ "print_format_type": "Jinja",
+ "raw_printing": 0,
+ "show_section_headings": 0,
+ "standard": "Yes"
+}

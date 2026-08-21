@@ -1,0 +1,23 @@
+{
+ "actions": [],
+ "creation": "2026-08-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": ["asset_register_ref", "asset_type", "description", "value"],
+ "fields": [
+  {"fieldname": "asset_register_ref", "fieldtype": "Link", "label": "Asset Register", "options": "Asset Register"},
+  {"fieldname": "asset_type", "fieldtype": "Data", "label": "Asset Type", "in_list_view": 1},
+  {"fieldname": "description", "fieldtype": "Data", "label": "Description", "in_list_view": 1},
+  {"fieldname": "value", "fieldtype": "Currency", "label": "Value", "in_list_view": 1}
+ ],
+ "links": [],
+ "modified": "2026-08-21 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tax Returns",
+ "name": "Wealth Statement Asset Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "asset_type",
+ "sort_order": "ASC"
+}

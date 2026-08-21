@@ -1,0 +1,24 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "creation": "2026-08-21 00:00:00.000000",
+ "disabled": 0,
+ "doctype": "Report",
+ "filters": [
+  {"fieldname": "taxpayer", "fieldtype": "Link", "label": "Taxpayer", "options": "Taxpayer"},
+  {"fieldname": "tax_year", "fieldtype": "Link", "label": "Tax Year", "options": "Tax Year"}
+ ],
+ "is_standard": "Yes",
+ "modified": "2026-08-21 00:00:00.000000",
+ "module": "Tax Returns",
+ "name": "Filing Due Date Tracker",
+ "prepared_report": 0,
+ "ref_doctype": "Income Tax Return",
+ "report_name": "Filing Due Date Tracker",
+ "report_type": "Script Report",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "Tax Manager"},
+  {"role": "Tax Consultant"}
+ ]
+}
