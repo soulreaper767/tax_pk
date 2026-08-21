@@ -20,6 +20,10 @@ Confidence levels differ deliberately:
 import frappe
 
 UNVERIFIED = "UNVERIFIED - confirm against the Finance Act / SRO text before relying on this for a client."
+SOURCED_ITO_2026 = (
+	"Sourced from FBR Income Tax Manual Part I (Income Tax Ordinance 2001, amended upto 30 June 2026), "
+	"First Schedule Part I Division I. See EXTRACTION_PROGRESS.md."
+)
 
 
 def after_install():
@@ -210,7 +214,8 @@ def seed_worked_example_ty2026():
 	tax_year = "2026"
 	efrom, eto = "2025-07-01", "2026-06-30"
 
-	# Individual - Salaried slab (illustrative structure only)
+	# Individual - Salaried slab, TY2026 (Finance Act 2025 table - confirmed
+	# from the Ordinance's First Schedule, see EXTRACTION_PROGRESS.md Phase 1)
 	if not frappe.db.exists("Tax Rate Slab", {"taxpayer_category": "Individual - Salaried", "tax_year": tax_year}):
 		doc = frappe.get_doc(
 			{
@@ -220,7 +225,33 @@ def seed_worked_example_ty2026():
 				"effective_from": efrom,
 				"effective_to": eto,
 				"section_reference": "12",
-				"remarks": UNVERIFIED,
+				"remarks": SOURCED_ITO_2026,
+				"slabs": [
+					{"slab_from": 0, "slab_to": 600000, "fixed_amount": 0, "rate_percent_on_excess": 0},
+					{"slab_from": 600000, "slab_to": 1200000, "fixed_amount": 0, "rate_percent_on_excess": 5},
+					{"slab_from": 1200000, "slab_to": 2200000, "fixed_amount": 30000, "rate_percent_on_excess": 15},
+					{"slab_from": 2200000, "slab_to": 3200000, "fixed_amount": 180000, "rate_percent_on_excess": 25},
+					{"slab_from": 3200000, "slab_to": 4100000, "fixed_amount": 430000, "rate_percent_on_excess": 30},
+					{"slab_from": 4100000, "slab_to": None, "fixed_amount": 700000, "rate_percent_on_excess": 35},
+				],
+			}
+		)
+		doc.insert(ignore_permissions=True)
+
+	# Individual - Salaried slab, TY2027 onwards (Finance Act 2026 table -
+	# confirmed; these are the figures that were previously mislabeled as TY2026)
+	if frappe.db.exists("Tax Year", "2027") and not frappe.db.exists(
+		"Tax Rate Slab", {"taxpayer_category": "Individual - Salaried", "tax_year": "2027"}
+	):
+		doc = frappe.get_doc(
+			{
+				"doctype": "Tax Rate Slab",
+				"taxpayer_category": "Individual - Salaried",
+				"tax_year": "2027",
+				"effective_from": "2026-07-01",
+				"effective_to": None,
+				"section_reference": "12",
+				"remarks": SOURCED_ITO_2026,
 				"slabs": [
 					{"slab_from": 0, "slab_to": 600000, "fixed_amount": 0, "rate_percent_on_excess": 0},
 					{"slab_from": 600000, "slab_to": 1200000, "fixed_amount": 0, "rate_percent_on_excess": 1},
