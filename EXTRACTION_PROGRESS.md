@@ -120,20 +120,55 @@ local only, regenerate on demand - see the script pattern above).
   person exceeding Rs.500M (flat 8%) - **not modelled**, since Super Tax
   Rate has no per-sector dimension yet. Flagged in the seed remarks.
 
-### Still open
-- **Division III onward (source line ~30268-34048)**: this is where
-  almost all of Chapter X's withholding-tax rates live (sections
-  148-236, dividends, profit on debt, contracts, imports/exports,
-  property, prizes, brokerage, electricity, telephone, cash withdrawal,
-  vehicles, etc. across ~25 more Divisions). Not started. Given the
-  pattern established above (flattened text alone is unreliable for
-  anything with multiple overlapping amendments - render pages to PNG
-  and view them directly), budget this as several more focused passes
-  rather than one sitting - prioritize the sections the app already has
-  placeholder Withholding Tax Rate rows for first (149 salary, 151
-  profit on debt, 153 goods/services/contracts, 155 rent, 156 prizes,
-  236C/236K property) since those are the ones currently showing
-  UNVERIFIED figures.
+### Still open - Part II/III/IV withholding divisions (sections 148-236)
+Attempted section 151 (profit on debt) and 153 (goods/services) this
+pass and hit a **genuine interpretive limit worth understanding before
+continuing**, documented here so it isn't re-discovered the hard way:
+
+**The "which side of a substitution is current" question doesn't have
+one universal answer in this document.** For Division I salaried rates,
+red highlighting settled it unambiguously. For Non-Salaried/AOP, there
+was exactly one footnote with nothing after it, so "last mentioned wins"
+settled it regardless of direction. For company rates, chronology (a
+named 2025 Amendment Act postdating the 2022 Finance Act table) plus
+independent prior knowledge (39% flat banking rate is well-established)
+converged on one answer. **For s.153 goods (First Schedule Part III,
+Division III, pages 542-543) and s.151 profit on debt (Division IA, page
+538), neither red highlighting nor a clean single-footnote chain nor
+strong independent corroboration was available** - there's a single
+footnote number shared between visible main-body text and its own
+footnote block, and "Clause substituted by Finance Act X. The
+substituted clause read as follows: [text]" is genuinely ambiguous
+grammatically: it could mean "[text] is what FA-X introduced" (my
+working assumption elsewhere) or "[text] is what existed before FA-X
+replaced it." Both readings produced plausible-looking numbers for
+s.153, so **neither was encoded** - the app's existing UNVERIFIED
+placeholder figures for 151 and 153 were left untouched rather than
+overwritten with an unconfirmed guess dressed up as "sourced."
+
+Two candidate readings found for section 153 goods (for the record, not
+encoded): (a) company 5% / other 5.5% flat (matches a well-established
+public figure and an FA2015 footnote's own stated 4%/4.5% predecessor,
+which is a sane progression), or (b) company 9% (toll)/5% (other),
+non-company 11% (toll)/5.5% (other) - a toll-manufacturing carve-out on
+top of (a)'s base rates. (b) is plausible as the more recent/complete
+version since it's a strict refinement of (a) rather than a contradiction
+of it, but this is a guess, not a finding.
+
+**Recommended way to actually resolve this class of ambiguity**: open
+the source PDF directly (not through this pipeline) and look at the
+ACTUAL bracket nesting depth and any color/strikethrough Adobe Reader
+renders that `pymupdf`'s flat pixmap capture may still be losing, or
+cross-reference a live FBR withholding tax rate card / a current IRIS
+"tax rates" publication for section 153 specifically, which will settle
+it in one lookup instead of drafting-archaeology.
+
+Sections not yet attempted at all: 149 salary (likely fine as-is - salary
+WHT is computed via the Division I slabs directly, not a separate flat
+rate, matching what's already in the seed), 155 rent, 156 prizes, 236C/
+236K property, and the ~20 remaining Part IV divisions (imports, exports,
+dividends already partially seen at Division III of Part I, contracts,
+brokerage, electricity, telephone, cash withdrawal, vehicles, etc).
 
 ### Not yet read at all
 - Rest of First Schedule: Division III onwards through Division XXVII+
