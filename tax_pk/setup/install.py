@@ -326,24 +326,26 @@ def seed_worked_example_ty2026():
 				}
 			).insert(ignore_permissions=True)
 
-	# Company rates: First Schedule Division II sets a TY2025/26/27-phased
-	# banking rate (44%/43%/42%), but that table was itself later replaced by
-	# The Income Tax (Amendment) Act, 2025 (Act No. XIII of 2025) with a flat
-	# rate (visually confirmed - see EXTRACTION_PROGRESS.md). "Public Company"
-	# and "Private Company" both fall under "any other company" (29%).
+	# Company rates: First Schedule Division II's own table explicitly
+	# self-labels "Tax Year 2025 / Tax Year 2026 / Tax Year 2027 and onwards"
+	# columns for the banking company rate - that explicit year-labelling is
+	# trusted over the "Income Tax (Amendment) Act, 2025 ... read as
+	# follows: 39%" footnote quote (see EXTRACTION_PROGRESS.md for the
+	# resolution rule). "Public Company" and "Private Company" both fall
+	# under "any other company" (29%, not year-phased).
 	company_remark = SOURCED_ITO_2026 + (
-		" Flat rate per The Income Tax (Amendment) Act, 2025 (Act No. XIII of 2025), "
-		"which superseded the Finance Act 2022's TY2025/26/27-phased banking rate."
+		" Banking rate is phased by tax year per Division II's own table "
+		"(explicit Tax Year 2025/2026/2027-onwards columns)."
 	)
-	for ty, ef, et in [(tax_year, efrom, eto), ("2027", "2026-07-01", None)]:
+	company_rates_by_year = {
+		tax_year: [("Public Company", 29), ("Private Company", 29), ("Small Company", 20), ("Banking Company", 43)],
+		"2027": [("Public Company", 29), ("Private Company", 29), ("Small Company", 20), ("Banking Company", 42)],
+	}
+	for ty, rows in company_rates_by_year.items():
 		if not frappe.db.exists("Tax Year", ty):
 			continue
-		for company_type, rate in [
-			("Public Company", 29),
-			("Private Company", 29),
-			("Small Company", 20),
-			("Banking Company", 39),
-		]:
+		ef, et = (efrom, eto) if ty == tax_year else ("2026-07-01", None)
+		for company_type, rate in rows:
 			if not frappe.db.exists("Company Tax Rate", {"company_type": company_type, "tax_year": ty}):
 				frappe.get_doc(
 					{
@@ -398,29 +400,64 @@ def seed_worked_example_ty2026():
 				}
 			).insert(ignore_permissions=True)
 
-	# Withholding tax rates - a handful of the most common sections (illustrative)
-	wht_rows = [
+	# Withholding tax rates.
+	# 151 (Division IA, page 538) and 153 (Division III, pages 542-545) are
+	# sourced from the Ordinance (see EXTRACTION_PROGRESS.md) and apply to
+	# both TY2026 and TY2027 (neither table is year-phased). Everything else
+	# below is still an unverified placeholder pending further extraction.
+	wht_rows_sourced = [
+		# section, payment_nature, recipient, filer, treatment, rate
+		("151", "Profit on Debt - Bank/Financial Institution Deposit", "All", "Not Applicable", "Final Tax", 20),
+		("151", "Profit on Debt - Government Securities", "Company", "Not Applicable", "Final Tax", 20),
+		("151", "Profit on Debt - Government Securities", "Association of Persons (AOP)", "Not Applicable", "Final Tax", 20),
+		("151", "Profit on Debt - Other Cases", "All", "Not Applicable", "Final Tax", 15),
+		("153", "Goods", "Company", "Not Applicable", "Minimum Tax", 5),
+		("153", "Goods", "Individual", "Not Applicable", "Minimum Tax", 5.5),
+		("153", "Goods", "Association of Persons (AOP)", "Not Applicable", "Minimum Tax", 5.5),
+		("153", "Goods - Toll Manufacturing", "Company", "Not Applicable", "Minimum Tax", 9),
+		("153", "Goods - Toll Manufacturing", "Individual", "Not Applicable", "Minimum Tax", 11),
+		("153", "Goods - Toll Manufacturing", "Association of Persons (AOP)", "Not Applicable", "Minimum Tax", 11),
+		("153", "Services - Independent Professional", "All", "Not Applicable", "Minimum Tax", 15),
+		("153", "Services - Advertising (Electronic/Print Media)", "All", "Not Applicable", "Minimum Tax", 1.5),
+		("153", "Services - Terminal/Port Operating", "Company", "Not Applicable", "Minimum Tax", 12),
+		("153", "Services - Other", "All", "Not Applicable", "Minimum Tax", 14),
+	]
+	wht_rows_unverified = [
 		("149", "Salary", "All", "Not Applicable", "Adjustable / Advance Tax", 0),
-		("151", "Profit on Debt", "All", "Filer", "Final Tax", 15),
-		("151", "Profit on Debt", "All", "Non-Filer", "Final Tax", 15),
-		("153", "Goods", "Company", "Filer", "Minimum Tax", 4),
-		("153", "Goods", "Individual", "Filer", "Minimum Tax", 4.5),
-		("153", "Services", "Company", "Filer", "Minimum Tax", 4),
 		("155", "Rent - Immovable Property", "All", "Filer", "Adjustable / Advance Tax", 10),
 		("156", "Prizes and Winnings", "All", "Filer", "Final Tax", 20),
 		("236C", "Sale of Immovable Property", "All", "Filer", "Adjustable / Advance Tax", 3),
 		("236K", "Purchase of Immovable Property", "All", "Filer", "Adjustable / Advance Tax", 3),
 	]
-	for section, nature, recipient, filer, treatment, rate in wht_rows:
+
+	for section, nature, recipient, filer, treatment, rate in wht_rows_sourced:
+		for ty, ef, et in [(tax_year, efrom, eto), ("2027", "2026-07-01", None)]:
+			if not frappe.db.exists("Tax Year", ty):
+				continue
+			if not frappe.db.exists(
+				"Withholding Tax Rate",
+				{"section": section, "payment_nature": nature, "recipient_category": recipient, "filer_status": filer, "tax_year": ty},
+			):
+				frappe.get_doc(
+					{
+						"doctype": "Withholding Tax Rate",
+						"section": section,
+						"payment_nature": nature,
+						"recipient_category": recipient,
+						"filer_status": filer,
+						"tax_year": ty,
+						"effective_from": ef,
+						"effective_to": et,
+						"rate_percent": rate,
+						"tax_treatment": treatment,
+						"remarks": SOURCED_ITO_2026,
+					}
+				).insert(ignore_permissions=True)
+
+	for section, nature, recipient, filer, treatment, rate in wht_rows_unverified:
 		if not frappe.db.exists(
 			"Withholding Tax Rate",
-			{
-				"section": section,
-				"payment_nature": nature,
-				"recipient_category": recipient,
-				"filer_status": filer,
-				"tax_year": tax_year,
-			},
+			{"section": section, "payment_nature": nature, "recipient_category": recipient, "filer_status": filer, "tax_year": tax_year},
 		):
 			frappe.get_doc(
 				{
