@@ -93,7 +93,7 @@ LAW_CHAPTERS = [
 
 def seed_law_chapters():
 	for number, title in LAW_CHAPTERS:
-		_get_or_insert(f"CH-{number}", f"CH-{number}", {"chapter_number": number, "title": title})
+		_get_or_insert("Law Chapter", f"CH-{number}", {"chapter_number": number, "title": title})
 
 
 # (section_number, title, chapter_number, head_of_income, section_type)
