@@ -4,6 +4,7 @@
   "name": "Tax Practice",
   "label": "Tax Practice",
   "title": "Tax Practice",
+  "type": "Workspace",
   "module": "Tax Client Management",
   "public": 1,
   "is_hidden": 0,
