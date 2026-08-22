@@ -35,7 +35,18 @@ def after_install():
 	seed_industry_sectors()
 	seed_payment_natures()
 	seed_worked_example_ty2026()
+
+	from tax_pk.setup.workspace import create_workspace
+
+	create_workspace()
 	frappe.db.commit()
+
+
+def has_app_permission():
+	"""Visibility check for the Desk apps/app-switcher tile (add_to_apps_screen
+	in hooks.py) - anyone who can log into the Desk can see the app tile;
+	the doctypes/reports behind it still enforce their own role permissions."""
+	return True
 
 
 def _get_or_insert(doctype, name, values):
